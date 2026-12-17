@@ -65,6 +65,17 @@
 - **认证**：JWT 置于 `Authorization: Bearer <token>`，在 `deps.py:get_current_user()` 验证
 - **分页**：`PageParams` → `PageResult<T>` (items、total、page、page_size)
 
+## 产物审核与提交流程（项目级）
+
+触发命令：**`rongchuang-review-commit-push`**（斜杠命令 `/rongchuang-review-commit-push <commit message>`，定义在 `.claude/commands/rongchuang-review-commit-push.md`）— 以后只需给出这一条命令，即依次执行以下三个操作：
+
+1. **双智能体并行审核**：所有生成的产物必须经过审核。同时（并行）启动两个子智能体进行审查：
+   - `AI-Review-Agent`：任务提示词为 "你帮我审查一遍"
+   - `My-Review-Agent`：任务提示词为 "我自己审查一遍"
+   - 汇总两者审查结果；全部通过才进入下一步，任一不通过则先修复并重新审核。
+2. **本地提交**：审核通过后，将所有产物提交到本地 git 仓库。commit message 必须由用户指定，不得自行拟定。
+3. **推送远程**：本地提交完成后，必须 push 到远程 GitHub 仓库。
+
 ## Claude Code 配置
 
 - 配置模板：`settings.example.json`，本地生效需 `cp settings.example.json settings.json`
