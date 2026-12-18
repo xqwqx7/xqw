@@ -1,0 +1,130 @@
+erDiagram
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar hashed_password
+        boolean is_active
+        boolean is_superuser
+        datetime last_login
+    }
+    ROLES {
+        bigint id PK
+        varchar code UK
+        varchar name
+        varchar description
+    }
+    PERMISSIONS {
+        bigint id PK
+        varchar code UK
+        varchar name
+        varchar description
+    }
+    USER_ROLES {
+        bigint user_id PK,FK
+        bigint role_id PK,FK
+    }
+    ROLE_PERMISSIONS {
+        bigint role_id PK,FK
+        bigint permission_id PK,FK
+    }
+    MODEL_PROVIDERS {
+        bigint id PK
+        varchar name
+        varchar type
+        varchar status
+        varchar endpoint
+        text api_key
+    }
+    MODELS {
+        bigint id PK
+        varchar name
+        varchar model_id UK
+        bigint provider_id FK
+        int context_length
+        varchar status
+        decimal input_price
+        decimal output_price
+        boolean is_default
+    }
+    PROMPTS {
+        bigint id PK
+        varchar name
+        varchar category
+        json tags
+        mediumtext content
+        json variables
+        varchar version
+        varchar status
+    }
+    PROMPT_VERSIONS {
+        bigint id PK
+        bigint prompt_id FK
+        varchar version
+        mediumtext content
+        boolean is_current
+    }
+    KNOWLEDGE_BASES {
+        bigint id PK
+        varchar name
+        varchar status
+        int document_count
+        int segment_count
+        int chunk_size
+        int chunk_overlap
+        int top_k
+        float similarity_threshold
+    }
+    DOCUMENTS {
+        bigint id PK
+        bigint knowledge_base_id FK
+        varchar file_name
+        varchar file_type
+        bigint file_size_bytes
+        varchar status
+    }
+    SEGMENTS {
+        bigint id PK
+        bigint knowledge_base_id FK
+        bigint document_id FK
+        int position
+        mediumtext content
+        json keywords
+        int hit_count
+    }
+    TOOLS {
+        bigint id PK
+        varchar name UK
+        varchar type
+        varchar status
+        json config
+        json function_definition
+    }
+    AGENTS {
+        bigint id PK
+        varchar name
+        varchar type
+        varchar status
+        bigint model_id FK
+        json config
+        varchar version
+    }
+    AGENT_VERSIONS {
+        bigint id PK
+        bigint agent_id FK
+        varchar version
+        json config
+        boolean is_current
+    }
+
+    USERS ||--o{ USER_ROLES : "拥有角色"
+    ROLES ||--o{ USER_ROLES : "被授予用户"
+    ROLES ||--o{ ROLE_PERMISSIONS : "拥有权限"
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : "被授予角色"
+    MODEL_PROVIDERS ||--o{ MODELS : "提供模型"
+    MODELS |o--o{ AGENTS : "被Agent绑定"
+    PROMPTS ||--o{ PROMPT_VERSIONS : "版本快照"
+    KNOWLEDGE_BASES ||--o{ DOCUMENTS : "包含文档"
+    DOCUMENTS ||--o{ SEGMENTS : "切分为分段"
+    KNOWLEDGE_BASES ||--o{ SEGMENTS : "归属知识库"
+    AGENTS ||--o{ AGENT_VERSIONS : "版本快照"

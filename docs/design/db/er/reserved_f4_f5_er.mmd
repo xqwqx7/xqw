@@ -1,0 +1,106 @@
+erDiagram
+    AGENTS |o--o{ CONVERSATIONS : "产生会话"
+    USERS |o--o{ CONVERSATIONS : "发起会话"
+    CONVERSATIONS ||--o{ CONVERSATION_TURNS : "包含轮次"
+    CONVERSATION_TURNS ||--o{ TURN_TRACE_STEPS : "链路步骤"
+    MODELS |o--o{ CONVERSATION_TURNS : "本轮使用模型"
+    CONVERSATIONS ||--o| CONVERSATION_ANNOTATIONS : "人工标注(1:1)"
+    USERS |o--o{ CONVERSATION_ANNOTATIONS : "标注人"
+    ALERT_RULES |o--o{ ALERT_INSTANCES : "触发告警"
+    USERS |o--o{ ALERT_RULES : "创建"
+    USERS |o--o{ ALERT_INSTANCES : "确认"
+    USERS |o--o{ API_KEYS : "创建"
+    USERS |o--o{ AUDIT_LOGS : "操作"
+    USERS |o--o{ SYSTEM_SETTINGS : "修改"
+
+    CONVERSATIONS {
+        bigint id PK
+        bigint agent_id FK
+        bigint user_id FK
+        varchar agent_name "快照"
+        varchar status
+        int turn_count
+        bigint total_tokens
+        decimal total_cost
+        varchar satisfaction
+    }
+    CONVERSATION_TURNS {
+        bigint id PK
+        bigint conversation_id FK
+        int turn_index
+        varchar role
+        mediumtext content
+        bigint model_id FK
+        int input_tokens
+        int output_tokens
+    }
+    TURN_TRACE_STEPS {
+        bigint id PK
+        bigint turn_id FK
+        int step_index
+        varchar type
+        varchar name
+        int duration_ms
+        json detail
+    }
+    CONVERSATION_ANNOTATIONS {
+        bigint id PK
+        bigint conversation_id FK,UK
+        smallint rating
+        json tags
+        text notes
+        bigint annotated_by FK
+    }
+    DAILY_USAGE_STATS {
+        bigint id PK
+        date stat_date
+        bigint agent_id "0=全部"
+        bigint model_id "0=全部"
+        int calls
+        bigint total_tokens
+        decimal total_cost
+        int success_count
+        int error_count
+    }
+    API_KEYS {
+        bigint id PK
+        varchar name
+        varchar key_prefix
+        char key_hash UK
+        varchar scope
+        varchar status
+        int rate_limit_per_min
+    }
+    AUDIT_LOGS {
+        bigint id PK
+        bigint user_id FK
+        varchar username "快照"
+        varchar action
+        varchar module
+        varchar target_id
+        varchar ip_address
+    }
+    ALERT_RULES {
+        bigint id PK
+        varchar name UK
+        varchar metric
+        varchar operator
+        decimal threshold
+        int duration_seconds
+        varchar status
+    }
+    ALERT_INSTANCES {
+        bigint id PK
+        bigint rule_id FK
+        varchar level
+        varchar status
+        int occurrence_count
+        datetime first_occurred_at
+        datetime last_occurred_at
+    }
+    SYSTEM_SETTINGS {
+        bigint id PK
+        varchar setting_key UK
+        json setting_value
+        boolean is_secret
+    }

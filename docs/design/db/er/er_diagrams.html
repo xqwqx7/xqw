@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<title>辰光 Agent 平台 V3 — ER 图</title>
+<style>
+  body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; margin: 24px; background: #f7f9fc; color: #1f2937; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 32px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; overflow-x: auto; }
+  .tip { color: #64748b; font-size: 13px; }
+  pre.mermaid { margin: 0; }
+</style>
+</head>
+<body>
+<h1>辰光 Agent 平台 V3 — 数据库 ER 图</h1>
+<p class="tip">本文件由 <code>domain_er.mmd</code>、<code>reserved_f4_f5_er.mmd</code> 生成；本地 HTML 预览页需联网加载固定版本 Mermaid CDN（含 SRI 校验）。设计说明见 <code>../DATABASE_DESIGN_V3.md</code>。</p>
+<h2>1. 基线领域 ER 图（15 表）</h2>
+<div class="card"><pre class="mermaid">erDiagram
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar hashed_password
+        boolean is_active
+        boolean is_superuser
+        datetime last_login
+    }
+    ROLES {
+        bigint id PK
+        varchar code UK
+        varchar name
+        varchar description
+    }
+    PERMISSIONS {
+        bigint id PK
+        varchar code UK
+        varchar name
+        varchar description
+    }
+    USER_ROLES {
+        bigint user_id PK,FK
+        bigint role_id PK,FK
+    }
+    ROLE_PERMISSIONS {
+        bigint role_id PK,FK
+        bigint permission_id PK,FK
+    }
+    MODEL_PROVIDERS {
+        bigint id PK
+        varchar name
+        varchar type
+        varchar status
+        varchar endpoint
+        text api_key
+    }
+    MODELS {
+        bigint id PK
+        varchar name
+        varchar model_id UK
+        bigint provider_id FK
+        int context_length
+        varchar status
+        decimal input_price
+        decimal output_price
+        boolean is_default
+    }
+    PROMPTS {
+        bigint id PK
+        varchar name
+        varchar category
+        json tags
+        mediumtext content
+        json variables
+        varchar version
+        varchar status
+    }
+    PROMPT_VERSIONS {
+        bigint id PK
+        bigint prompt_id FK
+        varchar version
+        mediumtext content
+        boolean is_current
+    }
+    KNOWLEDGE_BASES {
+        bigint id PK
+        varchar name
+        varchar status
+        int document_count
+        int segment_count
+        int chunk_size
+        int chunk_overlap
+        int top_k
+        float similarity_threshold
+    }
+    DOCUMENTS {
+        bigint id PK
+        bigint knowledge_base_id FK
+        varchar file_name
+        varchar file_type
+        bigint file_size_bytes
+        varchar status
+    }
+    SEGMENTS {
+        bigint id PK
+        bigint knowledge_base_id FK
+        bigint document_id FK
+        int position
+        mediumtext content
+        json keywords
+        int hit_count
+    }
+    TOOLS {
+        bigint id PK
+        varchar name UK
+        varchar type
+        varchar status
+        json config
+        json function_definition
+    }
+    AGENTS {
+        bigint id PK
+        varchar name
+        varchar type
+        varchar status
+        bigint model_id FK
+        json config
+        varchar version
+    }
+    AGENT_VERSIONS {
+        bigint id PK
+        bigint agent_id FK
+        varchar version
+        json config
+        boolean is_current
+    }
+
+    USERS ||--o{ USER_ROLES : &quot;拥有角色&quot;
+    ROLES ||--o{ USER_ROLES : &quot;被授予用户&quot;
+    ROLES ||--o{ ROLE_PERMISSIONS : &quot;拥有权限&quot;
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : &quot;被授予角色&quot;
+    MODEL_PROVIDERS ||--o{ MODELS : &quot;提供模型&quot;
+    MODELS |o--o{ AGENTS : &quot;被Agent绑定&quot;
+    PROMPTS ||--o{ PROMPT_VERSIONS : &quot;版本快照&quot;
+    KNOWLEDGE_BASES ||--o{ DOCUMENTS : &quot;包含文档&quot;
+    DOCUMENTS ||--o{ SEGMENTS : &quot;切分为分段&quot;
+    KNOWLEDGE_BASES ||--o{ SEGMENTS : &quot;归属知识库&quot;
+    AGENTS ||--o{ AGENT_VERSIONS : &quot;版本快照&quot;
+</pre></div>
+<h2>2. F4/F5 预留领域 ER 图（规划，10 表）</h2>
+<div class="card"><pre class="mermaid">erDiagram
+    AGENTS |o--o{ CONVERSATIONS : &quot;产生会话&quot;
+    USERS |o--o{ CONVERSATIONS : &quot;发起会话&quot;
+    CONVERSATIONS ||--o{ CONVERSATION_TURNS : &quot;包含轮次&quot;
+    CONVERSATION_TURNS ||--o{ TURN_TRACE_STEPS : &quot;链路步骤&quot;
+    MODELS |o--o{ CONVERSATION_TURNS : &quot;本轮使用模型&quot;
+    CONVERSATIONS ||--o| CONVERSATION_ANNOTATIONS : &quot;人工标注(1:1)&quot;
+    USERS |o--o{ CONVERSATION_ANNOTATIONS : &quot;标注人&quot;
+    ALERT_RULES |o--o{ ALERT_INSTANCES : &quot;触发告警&quot;
+    USERS |o--o{ ALERT_RULES : &quot;创建&quot;
+    USERS |o--o{ ALERT_INSTANCES : &quot;确认&quot;
+    USERS |o--o{ API_KEYS : &quot;创建&quot;
+    USERS |o--o{ AUDIT_LOGS : &quot;操作&quot;
+    USERS |o--o{ SYSTEM_SETTINGS : &quot;修改&quot;
+
+    CONVERSATIONS {
+        bigint id PK
+        bigint agent_id FK
+        bigint user_id FK
+        varchar agent_name &quot;快照&quot;
+        varchar status
+        int turn_count
+        bigint total_tokens
+        decimal total_cost
+        varchar satisfaction
+    }
+    CONVERSATION_TURNS {
+        bigint id PK
+        bigint conversation_id FK
+        int turn_index
+        varchar role
+        mediumtext content
+        bigint model_id FK
+        int input_tokens
+        int output_tokens
+    }
+    TURN_TRACE_STEPS {
+        bigint id PK
+        bigint turn_id FK
+        int step_index
+        varchar type
+        varchar name
+        int duration_ms
+        json detail
+    }
+    CONVERSATION_ANNOTATIONS {
+        bigint id PK
+        bigint conversation_id FK,UK
+        smallint rating
+        json tags
+        text notes
+        bigint annotated_by FK
+    }
+    DAILY_USAGE_STATS {
+        bigint id PK
+        date stat_date
+        bigint agent_id &quot;0=全部&quot;
+        bigint model_id &quot;0=全部&quot;
+        int calls
+        bigint total_tokens
+        decimal total_cost
+        int success_count
+        int error_count
+    }
+    API_KEYS {
+        bigint id PK
+        varchar name
+        varchar key_prefix
+        char key_hash UK
+        varchar scope
+        varchar status
+        int rate_limit_per_min
+    }
+    AUDIT_LOGS {
+        bigint id PK
+        bigint user_id FK
+        varchar username &quot;快照&quot;
+        varchar action
+        varchar module
+        varchar target_id
+        varchar ip_address
+    }
+    ALERT_RULES {
+        bigint id PK
+        varchar name UK
+        varchar metric
+        varchar operator
+        decimal threshold
+        int duration_seconds
+        varchar status
+    }
+    ALERT_INSTANCES {
+        bigint id PK
+        bigint rule_id FK
+        varchar level
+        varchar status
+        int occurrence_count
+        datetime first_occurred_at
+        datetime last_occurred_at
+    }
+    SYSTEM_SETTINGS {
+        bigint id PK
+        varchar setting_key UK
+        json setting_value
+        boolean is_secret
+    }
+</pre></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"
+        integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2"
+        crossorigin="anonymous"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: "default", securityLevel: "strict" });
+</script>
+</body>
+</html>
