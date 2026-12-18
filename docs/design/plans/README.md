@@ -1,5 +1,7 @@
 # 辰光 Agent 平台 V2 — 设计计划书索引
 
+> **口径更新（2026-12-18）**：UI 原型与视觉基线已由 `docs/design/ui/` 的淡蓝色系独立静态原型库取代（见 `docs/design/ui/ChenguangAgentDesign.md` 与 `docs/prd/PROJECT_SPEC_V3.md` 第 16.1 节）。本目录下的 `ui-design-plan.md` 与旧 `docs/ui/` 单文件原型保留为 V2 历史规划参考，其中暖色令牌与内联原型规范不再适用。
+
 > 文档版本：V1.0 ｜ 编写日期：2026-12-17 ｜ 状态：待评审
 > 需求依据：`docs/prd/PROJECT_SPEC_V2.md`（V2.0）
 > 目录：`docs/design/plans/`

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>检索测试 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge-test" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item is-active" href="knowledge.html" data-permission="knowledge:read" aria-current="page">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="knowledge.html">知识库</a><span class="crumb-sep">/</span><a href="knowledge-detail.html">产品知识库</a><span class="crumb-sep">/</span><span class="crumb-current">检索测试</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>检索测试</h1>
+      <p class="subtitle">产品知识库 · 输入问题验证分段召回与相似度得分</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="knowledge-detail.html" ><span class="icon " data-icon="chevron-left" aria-hidden="true"></span>返回概览</a><a class="btn btn-secondary" href="knowledge-documents.html" ><span class="icon " data-icon="file" aria-hidden="true"></span>文档管理</a></div>
+  </div>
+    <div class="panel mb-16"><div class="tabs">
+  <a class="tab" href="knowledge-detail.html">概览</a>
+  <a class="tab" href="knowledge-documents.html">文档 <span class="count">1,247</span></a>
+  <a class="tab" href="knowledge-segments.html">分段 <span class="count">45,678</span></a>
+  <a class="tab is-active" href="knowledge-test.html">检索测试</a>
+</div></div>
+    <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>检索测试接口 <strong>POST /knowledge-bases/{id}/retrieval-test</strong> 当前尚未实现（返回 null）；以下结果为前端演示数据，用于评审检索结果的展示方式。</div></div>
+    <div class="main-aside mt-16">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-head"><div><div class="panel-title"><span class="icon " data-icon="search" aria-hidden="true"></span>检索输入</div><div class="panel-sub">输入业务问题，验证能否召回正确的知识片段</div></div><span class="badge badge--info">Top-K 5</span></div>
+          <div class="panel-body">
+            <div class="field field--full">
+              <label class="label" for="kb-query">测试问题 <span class="req">*</span></label>
+              <textarea class="textarea" id="kb-query" name="kb-query" rows="3" required>如何为企业版 Agent 配置单点登录？</textarea>
+              <div class="hint">建议使用真实用户提问方式，避免只输入关键词。</div>
+            </div>
+            <div class="form-grid form-grid--3 mt-12">
+              <div class="field">
+    <label class="label" for="test-topk">Top-K</label>
+    <span class="select-wrap">
+      <select class="select full" id="test-topk" name="test-topk" >
+        <option value="3">3</option><option value="5" selected>5</option><option value="8">8</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">Top-K不能为空</div>
+  </div>
+              <div class="field">
+    <label class="label" for="test-threshold">相似度阈值</label>
+    <input class="input" id="test-threshold" name="test-threshold" type="number" value="0.72" placeholder=""   >
+    <div class="hint">低于阈值不返回</div>
+    <div class="field-error">相似度阈值不能为空</div>
+  </div>
+              <div class="field">
+    <label class="label" for="test-doc">文档范围</label>
+    <span class="select-wrap">
+      <select class="select full" id="test-doc" name="test-doc" >
+        <option value="all" selected>全部文档</option><option value="sso">单点登录配置手册.pdf</option><option value="deploy">企业版部署指南_v3.2.pdf</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">文档范围不能为空</div>
+  </div>
+            </div>
+            <div class="form-actions form-actions--split">
+              <span class="hint">最近检索：2026-12-18 09:45 · 耗时 38 ms</span>
+              <div class="row"><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="已重置检索条件" data-toast-meta="Top-K 5 · 阈值 0.72">重置条件</button><button type="button" class="btn btn-primary" data-action="run-test" data-result-target="kb-test-result" data-toast-title="检索完成" data-toast-meta="命中 3 个分段 · 耗时 38 ms"><span class="icon " data-icon="search" aria-hidden="true"></span>开始检索</button></div>
+            </div>
+          </div>
+        </section>
+        <div id="kb-test-result">
+          <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="layers" aria-hidden="true"></span>检索结果</div>
+      <div class="panel-sub">命中 3 个分段 · 按相似度降序</div>
+    </div>
+    <div class="row"><span class="badge badge--info">38 ms</span><span class="badge badge--neutral">阈值 0.72</span></div>
+  </div><div class="panel-body"><div class="source-card"><div class="source-head"><span class="source-title"><span class="icon " data-icon="file" aria-hidden="true"></span>单点登录配置手册.pdf <span class="muted small">· 分段 #128</span></span><span class="source-score">0.93</span></div><div class="source-text">企业版支持 <mark>SSO 单点登录</mark>，可通过 SAML 2.0 或 OIDC 协议接入企业身份提供商。配置入口位于「系统设置 → 安全策略 → 单点登录」，需要填写 IdP Metadata URL 与回调地址。</div><div class="source-foot"><span>96 字 · 142 tokens</span><span>命中 34 次</span></div></div>
+            <div class="source-card"><div class="source-head"><span class="source-title"><span class="icon " data-icon="file" aria-hidden="true"></span>企业版部署指南_v3.2.pdf <span class="muted small">· 分段 #412</span></span><span class="source-score">0.88</span></div><div class="source-text">首次配置 SSO 时，建议先在测试环境验证属性映射（email、displayName、department）。若断言签名校验失败，请检查 <mark>IdP 证书</mark> 是否过期以及时钟偏移是否超过 5 分钟。</div><div class="source-foot"><span>88 字 · 128 tokens</span><span>命中 21 次</span></div></div>
+            <div class="source-card"><div class="source-head"><span class="source-title"><span class="icon " data-icon="file" aria-hidden="true"></span>Agent 权限治理白皮书.docx <span class="muted small">· 分段 #86</span></span><span class="source-score">0.81</span></div><div class="source-text"><mark>多租户场景</mark>下，每个组织可独立配置 SSO 连接；超级管理员账号不受 SSO 强制策略影响，可作为应急登录入口。</div><div class="source-foot"><span>62 字 · 94 tokens</span><span>命中 12 次</span></div></div></div></section>
+        </div>
+      </div>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="sliders" aria-hidden="true"></span>检索参数</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="config-summary-list">
+            <div class="config-summary-row"><span>知识库</span><strong>产品知识库</strong></div>
+            <div class="config-summary-row"><span>Embedding 模型</span><strong class="mono">text-embedding-3-large</strong></div>
+            <div class="config-summary-row"><span>Top-K</span><strong>5</strong></div>
+            <div class="config-summary-row"><span>相似度阈值</span><strong>0.72</strong></div>
+            <div class="config-summary-row"><span>重排</span><strong>未启用</strong></div>
+            <div class="config-summary-row"><span>文档范围</span><strong>全部文档</strong></div>
+          </div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="bar-chart" aria-hidden="true"></span>命中分布</div>
+      <div class="panel-sub">本次结果来源</div>
+    </div>
+    
+  </div><div class="panel-body"><div class="stack-sm">
+            <div class="row-between"><span class="small">单点登录配置手册.pdf</span><strong class="small">1 个分段</strong></div>
+            <div class="row-between"><span class="small">企业版部署指南_v3.2.pdf</span><strong class="small">1 个分段</strong></div>
+            <div class="row-between"><span class="small">Agent 权限治理白皮书.docx</span><strong class="small">1 个分段</strong></div>
+            <div class="divider"></div>
+            <div class="row-between"><span class="muted small">最高得分</span><strong class="small">0.93</strong></div>
+            <div class="row-between"><span class="muted small">平均得分</span><strong class="small">0.87</strong></div>
+          </div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="circle-help" aria-hidden="true"></span>无结果时怎么办</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="hint">如果没有任何分段达到阈值：可尝试降低相似度阈值、确认文档已完成分段与向量化，或检查 Embedding 模型是否与知识库一致。检索测试不会写入对话日志。</div></div></section>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

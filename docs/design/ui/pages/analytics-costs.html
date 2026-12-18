@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>费用分析 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="analytics-costs" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item is-active" href="analytics-usage.html" aria-current="page">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="analytics-usage.html">数据统计</a><span class="crumb-sep">/</span><span class="crumb-current">费用分析</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>费用分析</h1>
+      <p class="subtitle">按模型、Agent 与资源类型分析费用构成与预算消耗</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="system-settings.html" ><span class="icon " data-icon="settings" aria-hidden="true"></span>设置预算</a><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="费用明细已生成" data-toast-meta="CSV 已加入下载队列"><span class="icon " data-icon="download" aria-hidden="true"></span>导出费用明细</button></div>
+  </div>
+    <div class="sub-nav">
+    <a class="" href="analytics-usage.html"><span class="icon " data-icon="activity" aria-hidden="true"></span>用量统计</a>
+    <a class="is-active" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>费用分析</a>
+    <a class="" href="analytics-evaluation.html"><span class="icon " data-icon="star" aria-hidden="true"></span>效果评估</a>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>本月费用</div>
+    <div class="kpi-value">¥1,234.56</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+12.4%</span><span>较上月</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="activity" aria-hidden="true"></span>日均费用</div>
+    <div class="kpi-value">¥198.20</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+4.1%</span><span>近 7 天</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="trending-up" aria-hidden="true"></span>预测月底费用</div>
+    <div class="kpi-value">¥1,356.78</div>
+    <div class="kpi-foot">按当前增速估算</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="gauge" aria-hidden="true"></span>预算剩余</div>
+    <div class="kpi-value">¥765.44</div>
+    <div class="kpi-foot">月度预算 ¥2,000</div>
+  </div></div>
+    <div class="analytics-grid mt-16">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="activity" aria-hidden="true"></span>费用趋势</div>
+      <div class="panel-sub">最近 7 天 · 全部模型与工具</div>
+    </div>
+    <div class="row"><span class="legend"><span class="legend-item"><span class="legend-dot"></span>每日费用</span></span><span class="badge badge--info">日均 ¥198.20</span></div>
+  </div><div class="panel-body"><div class="chart " data-chart="analytics-cost-daily" data-height="230" role="img" aria-label="数据图表"></div></div></section>
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>费用构成</div>
+      <div class="panel-sub">本月累计 · 按资源类型</div>
+    </div>
+    
+  </div><div class="panel-body"><div class="donut-wrap"><div class="chart " data-chart="analytics-cost-donut" data-height="168" role="img" aria-label="数据图表"></div><div class="donut-legend">
+          <div class="donut-legend-row"><span class="legend-dot"></span><span class="donut-legend-name">模型调用</span><span class="donut-legend-value">80% · ¥987.65</span></div>
+          <div class="donut-legend-row"><span class="legend-dot is-sky"></span><span class="donut-legend-name">工具调用</span><span class="donut-legend-value">10% · ¥123.45</span></div>
+          <div class="donut-legend-row"><span class="legend-dot is-teal"></span><span class="donut-legend-name">存储空间</span><span class="donut-legend-value">8% · ¥98.76</span></div>
+          <div class="donut-legend-row"><span class="legend-dot is-navy"></span><span class="donut-legend-name">其他</span><span class="donut-legend-value">2% · ¥24.70</span></div>
+          <div class="hint mt-8">月度预算 ¥2,000 · 已使用 61.7%</div>
+        </div></div></div></section>
+    </div>
+    <div class="analytics-grid analytics-grid--even">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="bot" aria-hidden="true"></span>Agent 费用排行</div>
+      <div class="panel-sub">Top 5 · 单位：人民币</div>
+    </div>
+    <div class="row"><a class="panel-link" href="agents.html">全部 Agent <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a></div>
+  </div><div class="panel-body"><div class="chart " data-chart="analytics-cost-agents" data-height="166" role="img" aria-label="数据图表"></div></div></section>
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="cpu" aria-hidden="true"></span>模型费用排行</div>
+      <div class="panel-sub">Top 5 · 单位：人民币</div>
+    </div>
+    <div class="row"><a class="panel-link" href="models.html">模型管理 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a></div>
+  </div><div class="panel-body"><div class="chart " data-chart="analytics-cost-models" data-height="166" role="img" aria-label="数据图表"></div></div></section>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型测试 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="model-test" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item is-active" href="models.html" data-permission="model:read" aria-current="page">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="models.html">模型管理</a><span class="crumb-sep">/</span><a href="model-edit.html">GPT-4o</a><span class="crumb-sep">/</span><span class="crumb-current">测试</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>模型测试</h1>
+      <p class="subtitle">验证模型连通性、响应质量与延迟表现</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="models.html" ><span class="icon " data-icon="chevron-left" aria-hidden="true"></span>返回模型管理</a><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="打开编辑页" data-toast-meta="原型中请点击左侧返回后进入编辑" ><span class="icon " data-icon="edit" aria-hidden="true"></span>编辑模型</button></div>
+  </div>
+    <div class="main-aside">
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="flask" aria-hidden="true"></span>测试控制台</div>
+      <div class="panel-sub">向 GPT-4o 发送一条测试消息</div>
+    </div>
+    <div class="row"><span class="badge badge--ok"><span class="badge-dot"></span>gpt-4o · 可用</span></div>
+  </div><div class="panel-body"><div class="form-grid">
+            <div class="field">
+    <label class="label" for="test-model">测试模型</label>
+    <span class="select-wrap">
+      <select class="select full" id="test-model" name="test-model" >
+        <option value="gpt-4o" selected>GPT-4o · OpenAI</option><option value="claude-3-5-sonnet">Claude 3.5 Sonnet · Anthropic</option><option value="qwen-72b-chat">Qwen-72B-Chat · 阿里云百炼</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">测试模型不能为空</div>
+  </div>
+            <div class="field"><label class="label" for="test-temp">温度</label><input class="input" id="test-temp" type="number" value="0.2" step="0.1" min="0" max="1"><div class="hint">建议测试时将温度调低，便于复现结果。</div></div>
+            <div class="field field--full">
+    <label class="label" for="test-system">System Prompt</label>
+    <textarea class="textarea " id="test-system" name="test-system" rows="2" placeholder="" >你是一名严谨的企业知识助手。回答需简洁、准确，并在不确定时明确说明。</textarea>
+    
+    <div class="field-error">System Prompt不能为空</div>
+  </div>
+            <div class="field field--full">
+    <label class="label" for="test-user">用户消息 <span class="req">*</span></label>
+    <textarea class="textarea " id="test-user" name="test-user" rows="4" placeholder="" required>请用三句话说明企业级 Agent 平台在权限治理上的关键要求。</textarea>
+    
+    <div class="field-error">用户消息不能为空</div>
+  </div>
+          </div>
+          <div class="form-actions form-actions--split">
+            <span class="hint">预计消耗：约 86 tokens · ¥0.03</span>
+            <div class="row"><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="已清空测试内容" data-toast-meta="">清空</button><button type="button" class="btn btn-primary" data-action="run-test" data-result-target="model-test-result" data-toast-title="模型响应完成" data-toast-meta="延迟 1.24s · 86 tokens"><span class="icon " data-icon="play" aria-hidden="true"></span>开始测试</button></div>
+          </div></div></section>
+        <div id="model-test-result">
+          <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="message" aria-hidden="true"></span>响应结果</div>
+      <div class="panel-sub">最近一次测试 · 2026-12-18 09:38</div>
+    </div>
+    <div class="row"><span class="badge badge--ok">200 OK</span><span class="badge badge--info">1.24s</span></div>
+  </div><div class="panel-body"><div class="msg"><span class="msg-avatar">AI</span><div class="msg-body"><div class="msg-meta">GPT-4o · 1.24s</div><div class="msg-bubble">企业级 Agent 平台的权限治理需要做到三点：第一，所有受保护接口强制认证与功能级授权，未登录返回 401、无权限返回 403；第二，采用「用户 → 角色 → 权限码」的 RBAC 模型，保持权限变更实时生效；第三，关键操作写入审计日志，敏感凭据脱敏存储，确保行为可追溯。</div></div></div>
+            <div class="chart-summary">
+              <div class="chart-summary-item"><span>首 Token 延迟</span><strong>0.48 s</strong></div>
+              <div class="chart-summary-item"><span>总延迟</span><strong>1.24 s</strong></div>
+              <div class="chart-summary-item"><span>输入 Token</span><strong>52</strong></div>
+              <div class="chart-summary-item"><span>输出 Token</span><strong>34</strong></div>
+              <div class="chart-summary-item"><span>估算费用</span><strong>¥0.03</strong></div>
+            </div></div></section>
+        </div>
+      </div>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="cpu" aria-hidden="true"></span>模型信息</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="config-summary-list">
+            <div class="config-summary-row"><span>Model ID</span><strong class="mono">gpt-4o</strong></div>
+            <div class="config-summary-row"><span>供应商</span><strong>OpenAI</strong></div>
+            <div class="config-summary-row"><span>上下文长度</span><strong>128K</strong></div>
+            <div class="config-summary-row"><span>能力</span><strong>chat / vision / tools</strong></div>
+            <div class="config-summary-row"><span>输入价格</span><strong>$2.50 / 1K</strong></div>
+            <div class="config-summary-row"><span>输出价格</span><strong>$10.00 / 1K</strong></div>
+          </div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="plug" aria-hidden="true"></span>连通性检查</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="stack-sm">
+            <div class="config-summary-row"><span>供应商连接</span><span class="badge badge--ok"><span class="badge-dot"></span>正常</span></div>
+            <div class="config-summary-row"><span>最近检查</span><strong>09:41 · 820ms</strong></div>
+            <div class="config-summary-row"><span>近 24h 成功率</span><strong>99.6%</strong></div>
+          </div></div></section>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>连通性测试接口 <strong>POST /models/{id}/test</strong> 尚未接入，当前响应结果为前端演示数据。</div></div>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

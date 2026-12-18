@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权限管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-permissions" data-page-permission="permission:read" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item is-active" href="system-permissions.html" data-permission="permission:read" aria-current="page">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="dashboard.html">系统管理</a><span class="crumb-sep">/</span><span class="crumb-current">权限管理</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-content"><div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>权限管理</h1>
+      <p class="subtitle">维护「模块:操作」格式的权限码，废弃通配符写法；每个受保护接口声明单一主权限码</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="system-roles.html" ><span class="icon " data-icon="shield" aria-hidden="true"></span>角色管理</a><button type="button" class="btn btn-primary" data-modal-open="perm-create-modal" ><span class="icon " data-icon="plus" aria-hidden="true"></span>新建权限</button></div>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="key" aria-hidden="true"></span>权限码总数</div>
+    <div class="kpi-value">48</div>
+    <div class="kpi-foot">9 个模块的标准权限码</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="layers" aria-hidden="true"></span>覆盖模块</div>
+    <div class="kpi-value">9</div>
+    <div class="kpi-foot">system 3 + business 6</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="shield" aria-hidden="true"></span>内置角色</div>
+    <div class="kpi-value">3</div>
+    <div class="kpi-foot">admin 48 · operator 34 · viewer 9</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="x-circle" aria-hidden="true"></span>废弃通配符</div>
+    <div class="kpi-value">0</div>
+    <div class="kpi-foot">模块:* 与 list 动词已清理</div>
+  </div></div>
+    <div class="mt-16">
+      <section class="panel">
+        <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索权限码或名称…" aria-label="搜索权限码或名称…" data-table-filter="permissions-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="permissions-table" data-filter-field="module" aria-label="按模块筛选">
+      <option value="all" selected>全部模块</option><option value="user">user</option><option value="role">role</option><option value="permission">permission</option><option value="provider">provider</option><option value="model">model</option><option value="prompt">prompt</option><option value="knowledge">knowledge</option><option value="tool">tool</option><option value="agent">agent</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    
+    <div class="toolbar-end row"><span class="muted small">共 48 个权限码 · 当前显示 <span data-table-count="permissions-table">48</span> 个</span></div>
+  </div>
+        <div class="table-wrap">
+    <table class="table table--compact" id="permissions-table">
+      <thead><tr><th>权限码</th><th>名称</th><th>说明</th><th>模块</th><th>绑定角色</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="user:create 创建用户 新增用户记录 user" data-status="user" data-filter-module="user"><td class=""><code class="code">user:create</code></td><td class=""><span class="cell-title">创建用户</span></td><td class=""><span class="muted">新增用户记录</span></td><td class=""><span class="tag tag--blue">user</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="user:read 查看用户 查看用户列表与详情 user" data-status="user" data-filter-module="user"><td class=""><code class="code">user:read</code></td><td class=""><span class="cell-title">查看用户</span></td><td class=""><span class="muted">查看用户列表与详情</span></td><td class=""><span class="tag tag--blue">user</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="user:update 修改用户 修改用户配置 user" data-status="user" data-filter-module="user"><td class=""><code class="code">user:update</code></td><td class=""><span class="cell-title">修改用户</span></td><td class=""><span class="muted">修改用户配置</span></td><td class=""><span class="tag tag--blue">user</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="user:delete 删除用户 删除用户记录 user" data-status="user" data-filter-module="user"><td class=""><code class="code">user:delete</code></td><td class=""><span class="cell-title">删除用户</span></td><td class=""><span class="muted">删除用户记录</span></td><td class=""><span class="tag tag--blue">user</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="user:assign_roles 分配角色用户 为用户分配或调整角色 user" data-status="user" data-filter-module="user"><td class=""><code class="code">user:assign_roles</code></td><td class=""><span class="cell-title">分配角色用户</span></td><td class=""><span class="muted">为用户分配或调整角色</span></td><td class=""><span class="tag tag--blue">user</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="role:create 创建角色 新增角色记录 role" data-status="role" data-filter-module="role"><td class=""><code class="code">role:create</code></td><td class=""><span class="cell-title">创建角色</span></td><td class=""><span class="muted">新增角色记录</span></td><td class=""><span class="tag tag--blue">role</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="role:read 查看角色 查看角色列表与详情 role" data-status="role" data-filter-module="role"><td class=""><code class="code">role:read</code></td><td class=""><span class="cell-title">查看角色</span></td><td class=""><span class="muted">查看角色列表与详情</span></td><td class=""><span class="tag tag--blue">role</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="role:update 修改角色 修改角色配置 role" data-status="role" data-filter-module="role"><td class=""><code class="code">role:update</code></td><td class=""><span class="cell-title">修改角色</span></td><td class=""><span class="muted">修改角色配置</span></td><td class=""><span class="tag tag--blue">role</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="role:delete 删除角色 删除角色记录 role" data-status="role" data-filter-module="role"><td class=""><code class="code">role:delete</code></td><td class=""><span class="cell-title">删除角色</span></td><td class=""><span class="muted">删除角色记录</span></td><td class=""><span class="tag tag--blue">role</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="role:assign_permissions 分配权限角色 为角色绑定或调整权限码 role" data-status="role" data-filter-module="role"><td class=""><code class="code">role:assign_permissions</code></td><td class=""><span class="cell-title">分配权限角色</span></td><td class=""><span class="muted">为角色绑定或调整权限码</span></td><td class=""><span class="tag tag--blue">role</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="permission:create 创建权限 新增权限记录 permission" data-status="permission" data-filter-module="permission"><td class=""><code class="code">permission:create</code></td><td class=""><span class="cell-title">创建权限</span></td><td class=""><span class="muted">新增权限记录</span></td><td class=""><span class="tag tag--blue">permission</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="permission:read 查看权限 查看权限列表与详情 permission" data-status="permission" data-filter-module="permission"><td class=""><code class="code">permission:read</code></td><td class=""><span class="cell-title">查看权限</span></td><td class=""><span class="muted">查看权限列表与详情</span></td><td class=""><span class="tag tag--blue">permission</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="permission:update 修改权限 修改权限配置 permission" data-status="permission" data-filter-module="permission"><td class=""><code class="code">permission:update</code></td><td class=""><span class="cell-title">修改权限</span></td><td class=""><span class="muted">修改权限配置</span></td><td class=""><span class="tag tag--blue">permission</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="permission:delete 删除权限 删除权限记录 permission" data-status="permission" data-filter-module="permission"><td class=""><code class="code">permission:delete</code></td><td class=""><span class="cell-title">删除权限</span></td><td class=""><span class="muted">删除权限记录</span></td><td class=""><span class="tag tag--blue">permission</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="provider:create 创建供应商 新增供应商记录 provider" data-status="provider" data-filter-module="provider"><td class=""><code class="code">provider:create</code></td><td class=""><span class="cell-title">创建供应商</span></td><td class=""><span class="muted">新增供应商记录</span></td><td class=""><span class="tag tag--blue">provider</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="provider:read 查看供应商 查看供应商列表与详情 provider" data-status="provider" data-filter-module="provider"><td class=""><code class="code">provider:read</code></td><td class=""><span class="cell-title">查看供应商</span></td><td class=""><span class="muted">查看供应商列表与详情</span></td><td class=""><span class="tag tag--blue">provider</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="provider:update 修改供应商 修改供应商配置 provider" data-status="provider" data-filter-module="provider"><td class=""><code class="code">provider:update</code></td><td class=""><span class="cell-title">修改供应商</span></td><td class=""><span class="muted">修改供应商配置</span></td><td class=""><span class="tag tag--blue">provider</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="provider:delete 删除供应商 删除供应商记录 provider" data-status="provider" data-filter-module="provider"><td class=""><code class="code">provider:delete</code></td><td class=""><span class="cell-title">删除供应商</span></td><td class=""><span class="muted">删除供应商记录</span></td><td class=""><span class="tag tag--blue">provider</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="provider:test 测试供应商 测试供应商连接或调用 provider" data-status="provider" data-filter-module="provider"><td class=""><code class="code">provider:test</code></td><td class=""><span class="cell-title">测试供应商</span></td><td class=""><span class="muted">测试供应商连接或调用</span></td><td class=""><span class="tag tag--blue">provider</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="model:create 创建模型 新增模型记录 model" data-status="model" data-filter-module="model"><td class=""><code class="code">model:create</code></td><td class=""><span class="cell-title">创建模型</span></td><td class=""><span class="muted">新增模型记录</span></td><td class=""><span class="tag tag--blue">model</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="model:read 查看模型 查看模型列表与详情 model" data-status="model" data-filter-module="model"><td class=""><code class="code">model:read</code></td><td class=""><span class="cell-title">查看模型</span></td><td class=""><span class="muted">查看模型列表与详情</span></td><td class=""><span class="tag tag--blue">model</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="model:update 修改模型 修改模型配置 model" data-status="model" data-filter-module="model"><td class=""><code class="code">model:update</code></td><td class=""><span class="cell-title">修改模型</span></td><td class=""><span class="muted">修改模型配置</span></td><td class=""><span class="tag tag--blue">model</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="model:delete 删除模型 删除模型记录 model" data-status="model" data-filter-module="model"><td class=""><code class="code">model:delete</code></td><td class=""><span class="cell-title">删除模型</span></td><td class=""><span class="muted">删除模型记录</span></td><td class=""><span class="tag tag--blue">model</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="model:test 测试模型 测试模型连接或调用 model" data-status="model" data-filter-module="model"><td class=""><code class="code">model:test</code></td><td class=""><span class="cell-title">测试模型</span></td><td class=""><span class="muted">测试模型连接或调用</span></td><td class=""><span class="tag tag--blue">model</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="prompt:create 创建Prompt 新增Prompt记录 prompt" data-status="prompt" data-filter-module="prompt"><td class=""><code class="code">prompt:create</code></td><td class=""><span class="cell-title">创建Prompt</span></td><td class=""><span class="muted">新增Prompt记录</span></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="prompt:read 查看Prompt 查看Prompt列表与详情 prompt" data-status="prompt" data-filter-module="prompt"><td class=""><code class="code">prompt:read</code></td><td class=""><span class="cell-title">查看Prompt</span></td><td class=""><span class="muted">查看Prompt列表与详情</span></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="prompt:update 修改Prompt 修改Prompt配置 prompt" data-status="prompt" data-filter-module="prompt"><td class=""><code class="code">prompt:update</code></td><td class=""><span class="cell-title">修改Prompt</span></td><td class=""><span class="muted">修改Prompt配置</span></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="prompt:delete 删除Prompt 删除Prompt记录 prompt" data-status="prompt" data-filter-module="prompt"><td class=""><code class="code">prompt:delete</code></td><td class=""><span class="cell-title">删除Prompt</span></td><td class=""><span class="muted">删除Prompt记录</span></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="prompt:publish 发布Prompt 发布新版本并生成快照 prompt" data-status="prompt" data-filter-module="prompt"><td class=""><code class="code">prompt:publish</code></td><td class=""><span class="cell-title">发布Prompt</span></td><td class=""><span class="muted">发布新版本并生成快照</span></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="prompt:rollback 回滚Prompt 回滚到指定历史版本 prompt" data-status="prompt" data-filter-module="prompt"><td class=""><code class="code">prompt:rollback</code></td><td class=""><span class="cell-title">回滚Prompt</span></td><td class=""><span class="muted">回滚到指定历史版本</span></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="knowledge:create 创建知识库 新增知识库记录 knowledge" data-status="knowledge" data-filter-module="knowledge"><td class=""><code class="code">knowledge:create</code></td><td class=""><span class="cell-title">创建知识库</span></td><td class=""><span class="muted">新增知识库记录</span></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="knowledge:read 查看知识库 查看知识库列表与详情 knowledge" data-status="knowledge" data-filter-module="knowledge"><td class=""><code class="code">knowledge:read</code></td><td class=""><span class="cell-title">查看知识库</span></td><td class=""><span class="muted">查看知识库列表与详情</span></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="knowledge:update 修改知识库 修改知识库配置 knowledge" data-status="knowledge" data-filter-module="knowledge"><td class=""><code class="code">knowledge:update</code></td><td class=""><span class="cell-title">修改知识库</span></td><td class=""><span class="muted">修改知识库配置</span></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="knowledge:delete 删除知识库 删除知识库记录 knowledge" data-status="knowledge" data-filter-module="knowledge"><td class=""><code class="code">knowledge:delete</code></td><td class=""><span class="cell-title">删除知识库</span></td><td class=""><span class="muted">删除知识库记录</span></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="knowledge:upload 上传文档 上传并解析文档 knowledge" data-status="knowledge" data-filter-module="knowledge"><td class=""><code class="code">knowledge:upload</code></td><td class=""><span class="cell-title">上传文档</span></td><td class=""><span class="muted">上传并解析文档</span></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="knowledge:test 测试知识库 测试知识库连接或调用 knowledge" data-status="knowledge" data-filter-module="knowledge"><td class=""><code class="code">knowledge:test</code></td><td class=""><span class="cell-title">测试知识库</span></td><td class=""><span class="muted">测试知识库连接或调用</span></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="tool:create 创建工具 新增工具记录 tool" data-status="tool" data-filter-module="tool"><td class=""><code class="code">tool:create</code></td><td class=""><span class="cell-title">创建工具</span></td><td class=""><span class="muted">新增工具记录</span></td><td class=""><span class="tag tag--blue">tool</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="tool:read 查看工具 查看工具列表与详情 tool" data-status="tool" data-filter-module="tool"><td class=""><code class="code">tool:read</code></td><td class=""><span class="cell-title">查看工具</span></td><td class=""><span class="muted">查看工具列表与详情</span></td><td class=""><span class="tag tag--blue">tool</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="tool:update 修改工具 修改工具配置 tool" data-status="tool" data-filter-module="tool"><td class=""><code class="code">tool:update</code></td><td class=""><span class="cell-title">修改工具</span></td><td class=""><span class="muted">修改工具配置</span></td><td class=""><span class="tag tag--blue">tool</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="tool:delete 删除工具 删除工具记录 tool" data-status="tool" data-filter-module="tool"><td class=""><code class="code">tool:delete</code></td><td class=""><span class="cell-title">删除工具</span></td><td class=""><span class="muted">删除工具记录</span></td><td class=""><span class="tag tag--blue">tool</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="tool:test 测试工具 测试工具连接或调用 tool" data-status="tool" data-filter-module="tool"><td class=""><code class="code">tool:test</code></td><td class=""><span class="cell-title">测试工具</span></td><td class=""><span class="muted">测试工具连接或调用</span></td><td class=""><span class="tag tag--blue">tool</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:create 创建Agent 新增Agent记录 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:create</code></td><td class=""><span class="cell-title">创建Agent</span></td><td class=""><span class="muted">新增Agent记录</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:read 查看Agent 查看Agent列表与详情 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:read</code></td><td class=""><span class="cell-title">查看Agent</span></td><td class=""><span class="muted">查看Agent列表与详情</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span><span class="badge badge--neutral">viewer</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:update 修改Agent 修改Agent配置 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:update</code></td><td class=""><span class="cell-title">修改Agent</span></td><td class=""><span class="muted">修改Agent配置</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:delete 删除Agent 删除Agent记录 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:delete</code></td><td class=""><span class="cell-title">删除Agent</span></td><td class=""><span class="muted">删除Agent记录</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:publish 发布Agent 发布新版本并生成快照 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:publish</code></td><td class=""><span class="cell-title">发布Agent</span></td><td class=""><span class="muted">发布新版本并生成快照</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:test 测试Agent 测试Agent连接或调用 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:test</code></td><td class=""><span class="cell-title">测试Agent</span></td><td class=""><span class="muted">测试Agent连接或调用</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+<tr data-search="agent:rollback 回滚Agent 回滚到指定历史版本 agent" data-status="agent" data-filter-module="agent"><td class=""><code class="code">agent:rollback</code></td><td class=""><span class="cell-title">回滚Agent</span></td><td class=""><span class="muted">回滚到指定历史版本</span></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><div class="row-wrap"><span class="badge badge--info">admin</span><span class="badge badge--neutral">operator</span></div></td><td class="col-actions"><button class="link" type="button" data-modal-open="perm-edit-modal">编辑</button><button class="text-btn is-dark" type="button" data-modal-open="perm-delete-modal">删除</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="6"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+      </section>
+    </div></div>
+<div class="forbidden" hidden>
+    <span class="forbidden-mark"><span class="icon " data-icon="lock" aria-hidden="true"></span></span>
+    <h2>无权限访问此页面</h2>
+    <p>当前角色缺少权限码 <code>permission:read</code>，页面数据未发起请求。请切换角色视图，或联系管理员调整角色权限。</p>
+    <div class="row">
+      <a class="btn btn-primary" href="dashboard.html" ><span class="icon " data-icon="dashboard" aria-hidden="true"></span>返回工作台</a>
+      <a class="btn btn-secondary" href="login.html" ><span class="icon " data-icon="logout" aria-hidden="true"></span>切换登录账号</a>
+    </div>
+  </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="perm-create-modal" hidden role="dialog" aria-modal="true" aria-labelledby="perm-create-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="perm-create-modal-title">新建权限</div>
+          <div class="modal-sub">权限码统一使用「模块:操作」格式，全小写</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="perm-create-form" data-success-title="权限已创建" data-success-meta="新权限码已加入权限清单，可分配给角色">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="perm-code">权限码 <span class="req">*</span></label>
+    <input class="input" id="perm-code" name="perm-code" type="text" value="" placeholder="例如：report:export" required  >
+    <div class="hint">格式：模块:操作；不允许使用 * 通配符或 list 动词。</div>
+    <div class="field-error">权限码不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="perm-name">权限名称 <span class="req">*</span></label>
+    <input class="input" id="perm-name" name="perm-name" type="text" value="" placeholder="例如：导出报表" required  >
+    
+    <div class="field-error">权限名称不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="perm-desc">说明</label>
+    <textarea class="textarea " id="perm-desc" name="perm-desc" rows="3" placeholder="描述该权限控制的操作范围" ></textarea>
+    
+    <div class="field-error">说明不能为空</div>
+  </div>
+        </div>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>接口权限以字符串字面量声明在路由上，例如 <code class="code">require_permission("agent:delete")</code>；权限码创建后不建议修改。</div></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="perm-create-form">创建权限</button></div>
+    </div>
+  </div><div class="modal" id="perm-edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="perm-edit-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="perm-edit-modal-title">编辑权限</div>
+          <div class="modal-sub">权限码不可修改，仅可调整名称与说明</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="perm-edit-form" data-success-title="权限已更新" data-success-meta="权限名称与说明已同步">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="perm-edit-code">权限码</label>
+    <input class="input" id="perm-edit-code" name="perm-edit-code" type="text" value="user:create" placeholder=""  readonly >
+    <div class="hint">编辑时禁止修改编码，避免接口鉴权失效。</div>
+    <div class="field-error">权限码不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="perm-edit-name">权限名称 <span class="req">*</span></label>
+    <input class="input" id="perm-edit-name" name="perm-edit-name" type="text" value="创建用户" placeholder="" required  >
+    
+    <div class="field-error">权限名称不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="perm-edit-desc">说明</label>
+    <textarea class="textarea " id="perm-edit-desc" name="perm-edit-desc" rows="3" placeholder="" >新增用户账号</textarea>
+    
+    <div class="field-error">说明不能为空</div>
+  </div>
+        </div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="perm-edit-form">保存更改</button></div>
+    </div>
+  </div><div class="modal" id="perm-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="perm-delete-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="perm-delete-modal-title">删除权限</div>
+          <div class="modal-sub">内置权限码建议保留</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><div class="notice"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span><div>删除权限码将解除其与全部角色的绑定；若仍有接口声明该权限码，相关请求将被拒绝。演示环境不会执行真实删除。</div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="button" class="btn btn-dark" data-action="toast" data-toast-title="已删除权限" data-toast-meta="演示环境未执行真实删除" data-modal-close>确认删除</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

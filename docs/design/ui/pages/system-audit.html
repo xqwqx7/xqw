@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审计日志 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-audit" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item is-active" href="system-audit.html" aria-current="page">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="dashboard.html">系统管理</a><span class="crumb-sep">/</span><span class="crumb-current">审计日志</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>审计日志</h1>
+      <p class="subtitle">记录用户登录与关键业务操作，支持按模块、操作与关键词检索</p>
+      
+    </div>
+    <div class="page-head-actions"><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="正在导出审计日志" data-toast-meta="将导出当前筛选条件下的 128 条记录"><span class="icon " data-icon="download" aria-hidden="true"></span>导出日志</button></div>
+  </div>
+    <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>审计日志模块当前为前端原型，后端模块尚未实现；以下记录为模拟数据，用于评审列表与筛选交互。</div></div>
+    <div class="mt-16">
+      <section class="panel">
+        <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索操作人或目标…" aria-label="搜索操作人或目标…" data-table-filter="audit-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="audit-table" data-filter-field="status" aria-label="按模块筛选">
+      <option value="all" selected>全部模块</option><option value="agent">agent</option><option value="knowledge">knowledge</option><option value="prompt">prompt</option><option value="role">role</option><option value="user">user</option><option value="tool">tool</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span><span class="select-wrap">
+    <select class="select" data-table-select="audit-table" data-filter-field="action" aria-label="按操作筛选">
+      <option value="all" selected>全部操作</option><option value="publish">publish</option><option value="test">test</option><option value="upload">upload</option><option value="update">update</option><option value="assign_permissions">assign_permissions</option><option value="assign_roles">assign_roles</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    
+    <div class="toolbar-end row"><span class="muted small">共 128 条记录</span></div>
+  </div>
+        <div class="table-wrap">
+    <table class="table table--compact" id="audit-table">
+      <thead><tr><th>时间</th><th>用户</th><th>操作</th><th>模块</th><th>目标</th><th>详情</th><th>IP 地址</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr data-search="admin agent.publish agent 智能客服 Agent 发布版本 v1.3" data-status="agent" data-filter-action="publish"><td class="nowrap muted">2026-12-18 09:42</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">a</span><div class="user-cell-copy"><div class="user-cell-name">admin</div></div></div></td><td class=""><code class="code">agent.publish</code></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><span class="cell-title">智能客服 Agent</span></td><td class=""><span class="muted">发布版本 v1.3</span></td><td class="mono small muted">192.168.1.100</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+<tr data-search="admin agent.test agent 智能客服 Agent 运行测试会话，延迟 1.24s" data-status="agent" data-filter-action="test"><td class="nowrap muted">2026-12-18 09:36</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">a</span><div class="user-cell-copy"><div class="user-cell-name">admin</div></div></div></td><td class=""><code class="code">agent.test</code></td><td class=""><span class="tag tag--blue">agent</span></td><td class=""><span class="cell-title">智能客服 Agent</span></td><td class=""><span class="muted">运行测试会话，延迟 1.24s</span></td><td class="mono small muted">192.168.1.100</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+<tr data-search="admin knowledge.upload knowledge 产品知识库 上传 企业版部署指南_v3.2.pdf" data-status="knowledge" data-filter-action="upload"><td class="nowrap muted">2026-12-18 09:12</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">a</span><div class="user-cell-copy"><div class="user-cell-name">admin</div></div></div></td><td class=""><code class="code">knowledge.upload</code></td><td class=""><span class="tag tag--blue">knowledge</span></td><td class=""><span class="cell-title">产品知识库</span></td><td class=""><span class="muted">上传 企业版部署指南_v3.2.pdf</span></td><td class="mono small muted">192.168.1.100</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+<tr data-search="limu prompt.update prompt 客服对话模板 更新草稿，增加变量 closing_style" data-status="prompt" data-filter-action="update"><td class="nowrap muted">2026-12-18 08:55</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">l</span><div class="user-cell-copy"><div class="user-cell-name">limu</div></div></div></td><td class=""><code class="code">prompt.update</code></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><span class="cell-title">客服对话模板</span></td><td class=""><span class="muted">更新草稿，增加变量 closing_style</span></td><td class="mono small muted">192.168.1.104</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+<tr data-search="admin role.assign_permissions role operator 绑定 34 个业务权限码" data-status="role" data-filter-action="assign_permissions"><td class="nowrap muted">2026-12-17 16:40</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">a</span><div class="user-cell-copy"><div class="user-cell-name">admin</div></div></div></td><td class=""><code class="code">role.assign_permissions</code></td><td class=""><span class="tag tag--blue">role</span></td><td class=""><span class="cell-title">operator</span></td><td class=""><span class="muted">绑定 34 个业务权限码</span></td><td class="mono small muted">192.168.1.100</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+<tr data-search="chenxi user.assign_roles user 张三 分配角色 operator" data-status="user" data-filter-action="assign_roles"><td class="nowrap muted">2026-12-17 16:05</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">c</span><div class="user-cell-copy"><div class="user-cell-name">chenxi</div></div></div></td><td class=""><code class="code">user.assign_roles</code></td><td class=""><span class="tag tag--blue">user</span></td><td class=""><span class="cell-title">张三</span></td><td class=""><span class="muted">分配角色 operator</span></td><td class="mono small muted">192.168.1.102</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+<tr data-search="lisi tool.test tool 天气查询 调用测试失败：504 超时" data-status="tool" data-filter-action="test"><td class="nowrap muted">2026-12-17 15:22</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">l</span><div class="user-cell-copy"><div class="user-cell-name">lisi</div></div></div></td><td class=""><code class="code">tool.test</code></td><td class=""><span class="tag tag--blue">tool</span></td><td class=""><span class="cell-title">天气查询</span></td><td class=""><span class="muted">调用测试失败：504 超时</span></td><td class="mono small muted">192.168.1.108</td><td class=""><span class="badge badge--err">失败</span></td></tr>
+<tr data-search="admin prompt.publish prompt 客服对话模板 发布版本 v1.2" data-status="prompt" data-filter-action="publish"><td class="nowrap muted">2026-12-17 14:20</td><td class=""><div class="user-cell"><span class="avatar avatar--sm ">a</span><div class="user-cell-copy"><div class="user-cell-name">admin</div></div></div></td><td class=""><code class="code">prompt.publish</code></td><td class=""><span class="tag tag--blue">prompt</span></td><td class=""><span class="cell-title">客服对话模板</span></td><td class=""><span class="muted">发布版本 v1.2</span></td><td class="mono small muted">192.168.1.100</td><td class=""><span class="badge badge--ok">成功</span></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="8"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+        <div class="pagination">
+    <span>共 <strong>128</strong> 条 · 每页 8 条 · 当前显示 <span data-table-count="audit-table">8</span> 条</span>
+    <div class="pagination-pages">
+      <button type="button" class="page-btn is-disabled" aria-label="上一页"><span class="icon " data-icon="chevron-left" aria-hidden="true"></span></button>
+      <button type="button" class="page-btn is-active" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 1 页 · 共 128 条">1</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 2 页 · 共 128 条">2</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 3 页 · 共 128 条">3</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 4 页 · 共 128 条">4</button><span class="muted small">…</span><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 16 页 · 共 128 条">16</button>
+      <button type="button" class="page-btn" aria-label="下一页" data-action="toast" data-toast-title="分页演示" data-toast-meta="已切换到下一页"><span class="icon " data-icon="chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </div>
+      </section>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

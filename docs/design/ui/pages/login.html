@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="login-body" data-page="login">
+  <a class="skip-link" href="#login-card">跳到登录表单</a>
+  <div class="login-shell">
+    <header class="login-brand" aria-label="产品介绍">
+      <div class="login-brand-logo">
+        <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+        <div>
+          <div class="login-brand-name">辰光 Agent</div>
+          <div class="login-brand-en">Enterprise Agent Operations</div>
+        </div>
+      </div>
+      <div class="login-hero">
+        <span class="login-hero-kicker"><span class="badge-dot"></span>企业级 AI Agent 管理平台</span>
+        <h1>让每一个 Agent<br><span>可观测、可治理、可规模化。</span></h1>
+        <p>统一管理 Agent 生命周期、模型与供应商、Prompt、知识库和工具调用。用一套清晰的权限与审计体系，把 AI 能力带入真实业务。</p>
+        <div class="login-horizon" aria-hidden="true">
+          <div class="login-skyline"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="login-brand-foot">
+        <span>© 2026 辰光 Agent · v3.0</span>
+        <span class="row"><span class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span><span>9 个模块在线</span></span>
+      </div>
+    </header>
+
+    <main class="login-form-side">
+      <div>
+        <div class="login-card" id="login-card">
+          <div class="login-card-head">
+            <h2>欢迎回来</h2>
+            <p>登录辰光 Agent，进入你的运营工作台。</p>
+          </div>
+          <form data-form="login" novalidate>
+            <div class="field" id="login-username-field">
+              <label class="label" for="login-username">用户名</label>
+              <input class="input" id="login-username" name="username" type="text" value="admin" placeholder="请输入用户名" autocomplete="username" required>
+              <div class="field-error">请输入用户名</div>
+            </div>
+            <div class="field" id="login-password-field">
+              <label class="label" for="login-password">密码</label>
+              <input class="input" id="login-password" name="password" type="password" value="123456" placeholder="请输入登录密码" autocomplete="current-password" required>
+              <div class="field-error">请输入密码</div>
+            </div>
+            <div class="login-captcha-row">
+              <div class="field">
+                <label class="label" for="login-captcha">验证码</label>
+                <input class="input" id="login-captcha" name="captcha_code" type="text" value="A7K2" maxlength="4" placeholder="输入右侧 4 位字符" autocomplete="off" required>
+                <div class="field-error">验证码不能为空或输入错误</div>
+              </div>
+              <div class="captcha-box" id="captcha-box" role="button" tabindex="0" title="点击刷新验证码" aria-label="图形验证码，点击刷新">A7K2</div>
+            </div>
+            <div class="login-options">
+              <label class="check"><input type="checkbox" checked><span class="check-copy">记住登录状态</span></label>
+              <button class="text-btn" type="button" data-action="toast" data-toast-title="密码重置" data-toast-meta="请联系系统管理员重置密码">忘记密码？</button>
+            </div>
+            <button class="btn btn-primary btn-lg login-submit" type="submit">登录工作台 <span class="icon " data-icon="arrow-right" aria-hidden="true"></span></button>
+          </form>
+          <div class="login-demo">
+            <strong>演示账号</strong>：<code>admin</code> / <code>123456</code>；禁用账号示例 <code>zhaoliu</code> / <code>123456</code>，验证码为右侧 4 位字符。
+            <button class="text-btn" type="button" data-action="fill-demo">一键填入演示账号</button>
+          </div>
+          <div class="login-card-foot">
+            <span>图形验证码 5 分钟有效 · 连续失败请刷新</span>
+            <a href="#" data-action="refresh-captcha">换一张</a>
+          </div>
+        </div>
+        <p class="login-caption">登录后可在右上角切换「超级管理员 / 管理员 / 运营 / 只读」角色视图，体验菜单级权限联动。</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具详情 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="tool-detail" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item is-active" href="tools.html" data-permission="tool:read" aria-current="page">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="tools.html">工具管理</a><span class="crumb-sep">/</span><span class="crumb-current">天气查询</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>工具详情</h1>
+      <p class="subtitle">查看工具配置、函数定义并填写参数进行调用测试</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="tools.html" ><span class="icon " data-icon="chevron-left" aria-hidden="true"></span>返回列表</a><button class="btn btn-secondary" type="button" data-action="toast" data-toast-title="已停用工具" data-toast-meta="天气查询将不再可被 Agent 调用">停用</button><button class="btn btn-secondary" type="button" data-action="toast" data-toast-title="编辑工具" data-toast-meta="原型中展示当前配置">编辑</button></div>
+  </div>
+    <div class="entity-hero mb-16">
+      <div class="entity-main">
+        <span class="entity-mark"><span class="icon " data-icon="globe" aria-hidden="true"></span></span>
+        <div>
+          <div class="entity-title">天气查询 <span class="badge badge--ok"><span class="badge-dot"></span>已启用</span> <span class="tag tag--blue">HTTP API</span></div>
+          <div class="entity-desc">查询城市实时天气信息，返回温度、湿度、风力与空气质量指数，供客服与工单 Agent 回答用户咨询。</div>
+          <div class="entity-meta">
+            <span class="entity-meta-item"><span class="icon " data-icon="link" aria-hidden="true"></span>api.weather.com/v3/weather</span>
+            <span class="entity-meta-item"><span class="icon " data-icon="bot" aria-hidden="true"></span>5 个关联 Agent</span>
+            <span class="entity-meta-item"><span class="icon " data-icon="user" aria-hidden="true"></span>创建人 admin</span>
+            <span class="entity-meta-item"><span class="icon " data-icon="clock" aria-hidden="true"></span>更新于 2026-12-16 15:20</span>
+          </div>
+        </div>
+      </div>
+      <div class="entity-actions"><span class="badge badge--ok">成功率 99.5%</span><span class="badge badge--info">延迟 120 ms</span></div>
+    </div>
+    <div class="main-aside">
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="sliders" aria-hidden="true"></span>工具配置</div>
+      <div class="panel-sub">调用地址、方法与超时策略</div>
+    </div>
+    <div class="row"><span class="muted small">ID：tool_005</span></div>
+  </div><div class="panel-body"><div class="kv-grid kv-grid--3 mb-16">
+            <div class="kv"><dt>请求方法</dt><dd class="">GET</dd></div>
+            <div class="kv"><dt>请求 URL</dt><dd class="is-mono">https://api.weather.com/v3/weather</dd></div>
+            <div class="kv"><dt>鉴权方式</dt><dd class="">Bearer Token</dd></div>
+            <div class="kv"><dt>超时</dt><dd class="">8 秒</dd></div>
+            <div class="kv"><dt>重试次数</dt><dd class="">1 次</dd></div>
+            <div class="kv"><dt>平均延迟</dt><dd class="">120 ms</dd></div>
+          </div>
+          <div class="code-panel">
+            <div class="code-head"><span class="code-head-left"><span class="code-lights"><span></span><span></span><span></span></span>function_definition.json</span><button class="text-btn" type="button" data-action="copy" data-copy-text='{"name":"get_weather","description":"获取天气"}'>复制</button></div>
+            <div class="code-body"><div class="code-lines">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div><pre class="code-content">{
+  "name": "get_weather",
+  "description": "获取指定城市的实时天气信息",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "city": { "type": "string", "description": "城市名称，例如：上海" }
+    },
+    "required": ["city"]
+  }
+}</pre></div>
+          </div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="activity" aria-hidden="true"></span>最近调用</div>
+      <div class="panel-sub">最近 4 次工具调用</div>
+    </div>
+    
+  </div><div class="table-wrap">
+    <table class="table table--compact" id="tool-calls-table">
+      <thead><tr><th>时间</th><th>调用方</th><th>测试参数</th><th>延迟</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr data-search="智能客服 Agent 查询上海天气" data-status="ok" ><td class="nowrap muted">10:31:02</td><td class="">智能客服 Agent</td><td class="">查询上海天气</td><td class="col-num">120 ms</td><td class=""><span class="badge badge--ok">200</span></td></tr>
+<tr data-search="工单处理 Agent 查询北京天气" data-status="ok" ><td class="nowrap muted">10:28:40</td><td class="">工单处理 Agent</td><td class="">查询北京天气</td><td class="col-num">96 ms</td><td class=""><span class="badge badge--ok">200</span></td></tr>
+<tr data-search="智能客服 Agent 查询深圳天气" data-status="err" ><td class="nowrap muted">10:24:18</td><td class="">智能客服 Agent</td><td class="">查询深圳天气</td><td class="col-num">1,840 ms</td><td class=""><span class="badge badge--err">504 · 超时</span></td></tr>
+<tr data-search="数据分析 Agent 查询杭州天气" data-status="ok" ><td class="nowrap muted">10:18:32</td><td class="">数据分析 Agent</td><td class="">查询杭州天气</td><td class="col-num">108 ms</td><td class=""><span class="badge badge--ok">200</span></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="5"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div></section>
+      </div>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="flask" aria-hidden="true"></span>测试工具</div>
+      <div class="panel-sub">填写 JSON 参数并执行调用</div>
+    </div>
+    <div class="row"><span class="badge badge--info">POST /tools/{id}/test</span></div>
+  </div><div class="panel-body"><div class="field">
+            <label class="label" for="tool-test-input">调用参数（JSON）</label>
+            <textarea class="textarea mono" id="tool-test-input" name="tool-test-input" rows="4">{
+  "city": "上海"
+}</textarea>
+            <div class="hint">参数需符合 function_definition 中声明的 Schema。</div>
+          </div>
+          <div class="form-actions form-actions--split">
+            <span class="hint">预计延迟约 120 ms</span>
+            <button type="button" class="btn btn-primary" data-action="run-test" data-result-target="tool-test-result" data-toast-title="工具调用完成" data-toast-meta="状态码 200 · 延迟 118 ms"><span class="icon " data-icon="play" aria-hidden="true"></span>执行测试</button>
+          </div></div></section>
+        <div id="tool-test-result">
+          <div class="code-panel">
+            <div class="code-head"><span class="code-head-left"><span class="code-lights"><span></span><span></span><span></span></span>调用结果</span><span><span class="badge badge--ok">200 OK</span> <span class="badge badge--info">118 ms</span></span></div>
+            <div class="code-body"><div class="code-lines">1<br>2<br>3<br>4<br>5<br>6<br>7</div><pre class="code-content">{
+  "success": true,
+  "data": {
+    "city": "上海",
+    "temperature": "18°C",
+    "weather": "多云",
+    "humidity": "62%"
+  },
+  "latency_ms": 118
+}</pre></div>
+          </div>
+        </div>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>测试调用会真实消耗第三方接口额度；正式环境请先在测试 Agent 中验证工具参数。</div></div>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

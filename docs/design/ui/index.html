@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>辰光 Agent · UI 原型库</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="gallery-body" data-page="index">
+  <a class="skip-link" href="#gallery-main">跳到原型列表</a>
+  <header class="gallery-top">
+    <a class="brand" href="pages/dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">UI Prototype Library · V3.0</span></span>
+    </a>
+    <div class="row">
+      <a class="btn btn-secondary" href="ChenguangAgentDesign.md" title="Markdown 原始文档，将在浏览器中以纯文本显示">设计系统说明</a>
+      <a class="btn btn-secondary" href="pages/login.html">查看登录页</a>
+      <a class="btn btn-primary" href="pages/dashboard.html">进入工作台 <span class="icon " data-icon="arrow-right" aria-hidden="true"></span></a>
+    </div>
+  </header>
+  <main class="gallery-wrap" id="gallery-main">
+    <section class="gallery-hero">
+      <div class="gallery-hero-main">
+        <span class="gallery-kicker"><span class="pulse-dot"></span>辰光 Agent · 企业级 AI Agent 管理平台</span>
+        <h1>41 个页面，一套可运行的淡蓝控制台原型。</h1>
+        <p>覆盖 PRD V3 全部路由：登录认证、工作台、Agent、模型与供应商、Prompt、知识库、工具、对话日志、数据统计与系统管理（RBAC）。所有页面使用独立 HTML / CSS / JS 文件，内置模拟数据、页面跳转与角色视图切换。</p>
+        <div class="gallery-stats">
+          <div class="gallery-stat"><strong>41</strong><span>页面原型</span></div>
+          <div class="gallery-stat"><strong>9</strong><span>功能模块</span></div>
+          <div class="gallery-stat"><strong>4</strong><span>角色视图</span></div>
+          <div class="gallery-stat"><strong>48</strong><span>权限码</span></div>
+          <div class="gallery-stat"><strong>2×</strong><span>高清截图</span></div>
+        </div>
+      </div>
+      <aside class="gallery-hero-side">
+        <div>
+          <h2>晨光蓝调 · 设计系统</h2>
+          <p>深海军蓝侧栏、冰蓝画布与精密仪表式数据排版，形成克制的商业科技气质。全站不使用红色、粉色或暖色强调；失败与删除操作以深蓝描边和深色确认按钮表达。</p>
+          <div class="gallery-palette" aria-label="主色板">
+            <span class="palette-1"></span><span class="palette-2"></span><span class="palette-3"></span><span class="palette-4"></span><span class="palette-5"></span><span class="palette-6"></span>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot is-navy"></span>#0B2137</span>
+            <span class="legend-item"><span class="legend-dot"></span>#2F6FE4</span>
+            <span class="legend-item"><span class="legend-dot is-sky"></span>#94C2F7</span>
+            <span class="legend-item"><span class="legend-dot is-teal"></span>#0E9889</span>
+          </div>
+        </div>
+        <div>
+          <div class="config-summary-list">
+            <div class="config-summary-row"><span>页面基线</span><strong>PC Web · 1600 × 1000</strong></div>
+            <div class="config-summary-row"><span>截图分辨率</span><strong>3200px 宽 · 2× 高清 PNG</strong></div>
+            <div class="config-summary-row"><span>角色切换</span><strong>右上角「角色视图」</strong></div>
+          </div>
+          <div class="gallery-links">
+            <a class="btn btn-soft btn-sm" href="pages/dashboard.html">工作台</a>
+            <a class="btn btn-soft btn-sm" href="pages/system-roles.html">RBAC 角色</a>
+            <a class="btn btn-soft btn-sm" href="pages/agent-test.html">Agent 调试</a>
+            <a class="btn btn-soft btn-sm" href="pages/knowledge-test.html">RAG 检索</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <div class="gallery-folders"><section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>入口与总览</h2><p>登录、工作台、个人中心与个人设置</p></div><span class="muted small">4 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/login.html">
+    <div class="page-thumb"><img src="screenshots/01-login.png" alt="登录与验证码 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>登录与验证码</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/login</div>
+      <div class="page-card-desc">认证入口</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/dashboard.html">
+    <div class="page-thumb"><img src="screenshots/02-dashboard.png" alt="工作台 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>工作台</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/</div>
+      <div class="page-card-desc">运营总览</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/profile.html">
+    <div class="page-thumb"><img src="screenshots/03-profile.png" alt="个人中心 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>个人中心</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/profile</div>
+      <div class="page-card-desc">个人资料</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/settings.html">
+    <div class="page-thumb"><img src="screenshots/04-settings.png" alt="个人设置 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>个人设置</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/settings</div>
+      <div class="page-card-desc">偏好设置</div>
+    </div>
+  </a></div>
+</section>
+<section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>Agent 管理</h2><p>Agent 全生命周期：列表、创建、详情、编辑、测试、版本与监控</p></div><span class="muted small">7 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/agents.html">
+    <div class="page-thumb"><img src="screenshots/05-agents.png" alt="Agent 列表 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Agent 列表</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/agent-create.html">
+    <div class="page-thumb"><img src="screenshots/06-agent-create.png" alt="新建 Agent 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>新建 Agent</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents/create</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/agent-detail.html">
+    <div class="page-thumb"><img src="screenshots/07-agent-detail.png" alt="Agent 详情 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Agent 详情</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents/:id</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/agent-edit.html">
+    <div class="page-thumb"><img src="screenshots/08-agent-edit.png" alt="编辑 Agent 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>编辑 Agent</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents/:id/edit</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/agent-test.html">
+    <div class="page-thumb"><img src="screenshots/09-agent-test.png" alt="Agent 测试调试 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Agent 测试调试</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents/:id/test</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/agent-versions.html">
+    <div class="page-thumb"><img src="screenshots/10-agent-versions.png" alt="Agent 版本管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Agent 版本管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents/:id/versions</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/agent-monitor.html">
+    <div class="page-thumb"><img src="screenshots/11-agent-monitor.png" alt="Agent 运行监控 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Agent 运行监控</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/agents/:id/monitor</div>
+      <div class="page-card-desc">Agent 管理</div>
+    </div>
+  </a></div>
+</section>
+<section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>模型与供应商</h2><p>模型列表、创建、编辑、连通性测试与供应商管理</p></div><span class="muted small">5 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/models.html">
+    <div class="page-thumb"><img src="screenshots/12-models.png" alt="模型列表 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>模型列表</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/models</div>
+      <div class="page-card-desc">模型管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/model-create.html">
+    <div class="page-thumb"><img src="screenshots/13-model-create.png" alt="添加模型 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>添加模型</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/models/create</div>
+      <div class="page-card-desc">模型管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/model-edit.html">
+    <div class="page-thumb"><img src="screenshots/14-model-edit.png" alt="编辑模型 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>编辑模型</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/models/:id/edit</div>
+      <div class="page-card-desc">模型管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/model-test.html">
+    <div class="page-thumb"><img src="screenshots/15-model-test.png" alt="模型测试 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>模型测试</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/models/:id/test</div>
+      <div class="page-card-desc">模型管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/providers.html">
+    <div class="page-thumb"><img src="screenshots/16-providers.png" alt="供应商管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>供应商管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/models/providers</div>
+      <div class="page-card-desc">模型管理</div>
+    </div>
+  </a></div>
+</section>
+<section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>Prompt 管理</h2><p>模板列表、编辑器、变量与版本对比</p></div><span class="muted small">4 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/prompts.html">
+    <div class="page-thumb"><img src="screenshots/17-prompts.png" alt="Prompt 列表 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Prompt 列表</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/prompts</div>
+      <div class="page-card-desc">Prompt 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/prompt-create.html">
+    <div class="page-thumb"><img src="screenshots/18-prompt-create.png" alt="新建 Prompt 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>新建 Prompt</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/prompts/create</div>
+      <div class="page-card-desc">Prompt 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/prompt-edit.html">
+    <div class="page-thumb"><img src="screenshots/19-prompt-edit.png" alt="编辑 Prompt 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>编辑 Prompt</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/prompts/:id/edit</div>
+      <div class="page-card-desc">Prompt 管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/prompt-versions.html">
+    <div class="page-thumb"><img src="screenshots/20-prompt-versions.png" alt="Prompt 版本管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>Prompt 版本管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/prompts/:id/versions</div>
+      <div class="page-card-desc">Prompt 管理</div>
+    </div>
+  </a></div>
+</section>
+<section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>知识库</h2><p>知识库列表、创建、概览、文档、分段与检索测试</p></div><span class="muted small">6 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/knowledge.html">
+    <div class="page-thumb"><img src="screenshots/21-knowledge.png" alt="知识库列表 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>知识库列表</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/knowledge</div>
+      <div class="page-card-desc">知识库</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/knowledge-create.html">
+    <div class="page-thumb"><img src="screenshots/22-knowledge-create.png" alt="新建知识库 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>新建知识库</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/knowledge/create</div>
+      <div class="page-card-desc">知识库</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/knowledge-detail.html">
+    <div class="page-thumb"><img src="screenshots/23-knowledge-detail.png" alt="知识库详情 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>知识库详情</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/knowledge/:id</div>
+      <div class="page-card-desc">知识库</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/knowledge-documents.html">
+    <div class="page-thumb"><img src="screenshots/24-knowledge-documents.png" alt="文档管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>文档管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/knowledge/:id/documents</div>
+      <div class="page-card-desc">知识库</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/knowledge-segments.html">
+    <div class="page-thumb"><img src="screenshots/25-knowledge-segments.png" alt="分段管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>分段管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/knowledge/:id/segments</div>
+      <div class="page-card-desc">知识库</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/knowledge-test.html">
+    <div class="page-thumb"><img src="screenshots/26-knowledge-test.png" alt="检索测试 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>检索测试</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/knowledge/:id/test</div>
+      <div class="page-card-desc">知识库</div>
+    </div>
+  </a></div>
+</section>
+<section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>工具 · 对话 · 数据统计</h2><p>工具注册与测试、对话日志与链路追踪、用量 / 费用 / 效果评估</p></div><span class="muted small">8 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/tools.html">
+    <div class="page-thumb"><img src="screenshots/27-tools.png" alt="工具列表 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>工具列表</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/tools</div>
+      <div class="page-card-desc">工具管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/tool-create.html">
+    <div class="page-thumb"><img src="screenshots/28-tool-create.png" alt="注册工具 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>注册工具</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/tools/create</div>
+      <div class="page-card-desc">工具管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/tool-detail.html">
+    <div class="page-thumb"><img src="screenshots/29-tool-detail.png" alt="工具详情与测试 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>工具详情与测试</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/tools/:id</div>
+      <div class="page-card-desc">工具管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/conversations.html">
+    <div class="page-thumb"><img src="screenshots/30-conversations.png" alt="对话日志列表 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>对话日志列表</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/conversations</div>
+      <div class="page-card-desc">对话日志</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/conversation-detail.html">
+    <div class="page-thumb"><img src="screenshots/31-conversation-detail.png" alt="对话详情 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>对话详情</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/conversations/:id</div>
+      <div class="page-card-desc">对话日志</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/analytics-usage.html">
+    <div class="page-thumb"><img src="screenshots/32-analytics-usage.png" alt="用量统计 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>用量统计</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/analytics</div>
+      <div class="page-card-desc">数据统计</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/analytics-costs.html">
+    <div class="page-thumb"><img src="screenshots/33-analytics-costs.png" alt="费用分析 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>费用分析</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/analytics/costs</div>
+      <div class="page-card-desc">数据统计</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/analytics-evaluation.html">
+    <div class="page-thumb"><img src="screenshots/34-analytics-evaluation.png" alt="效果评估 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>效果评估</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/analytics/evaluation</div>
+      <div class="page-card-desc">数据统计</div>
+    </div>
+  </a></div>
+</section>
+<section class="gallery-section">
+  <div class="gallery-section-head"><div><h2>系统管理</h2><p>用户、角色、权限（RBAC）与 API 密钥、审计、告警、系统配置</p></div><span class="muted small">7 个页面</span></div>
+  <div class="page-grid"><a class="page-card" href="pages/system-users.html">
+    <div class="page-thumb"><img src="screenshots/35-system-users.png" alt="用户管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>用户管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/users</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/system-roles.html">
+    <div class="page-thumb"><img src="screenshots/36-system-roles.png" alt="角色管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>角色管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/roles</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/system-permissions.html">
+    <div class="page-thumb"><img src="screenshots/37-system-permissions.png" alt="权限管理 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>权限管理</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/permissions</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/system-api-keys.html">
+    <div class="page-thumb"><img src="screenshots/38-system-api-keys.png" alt="API 密钥 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>API 密钥</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/api-keys</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/system-audit.html">
+    <div class="page-thumb"><img src="screenshots/39-system-audit.png" alt="审计日志 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>审计日志</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/audit</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/system-alerts.html">
+    <div class="page-thumb"><img src="screenshots/40-system-alerts.png" alt="告警规则 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>告警规则</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/alerts</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a>
+<a class="page-card" href="pages/system-settings.html">
+    <div class="page-thumb"><img src="screenshots/41-system-settings.png" alt="系统配置 页面截图" loading="lazy" decoding="async"><div class="page-thumb-fallback" hidden><span class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
+    <div class="page-card-body">
+      <div class="page-card-title"><span>系统配置</span><span class="icon " data-icon="arrow-up-right" aria-hidden="true"></span></div>
+      <div class="page-card-route">/system/settings</div>
+      <div class="page-card-desc">系统管理</div>
+    </div>
+  </a></div>
+</section></div>
+  </main>
+  <footer class="app-footer">
+    <span>© 2026 辰光 Agent 平台 · UI 原型库</span>
+    <span>HTML + CSS + JavaScript · 独立静态文件 · 模拟数据</span>
+  </footer>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

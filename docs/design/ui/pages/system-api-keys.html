@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API 密钥 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-api-keys" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item is-active" href="system-api-keys.html" aria-current="page">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="dashboard.html">系统管理</a><span class="crumb-sep">/</span><span class="crumb-current">API 密钥</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>API 密钥</h1>
+      <p class="subtitle">管理外部集成使用的 API Key、权限范围、限流与调用统计</p>
+      
+    </div>
+    <div class="page-head-actions"><button type="button" class="btn btn-primary" data-modal-open="apikey-create-modal" ><span class="icon " data-icon="plus" aria-hidden="true"></span>新建密钥</button></div>
+  </div>
+    <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>API Key 模块当前为前端原型，后端尚未实现；密钥值仅以掩码展示，创建后完整密钥只在生成时展示一次。</div></div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="key" aria-hidden="true"></span>密钥总数</div>
+    <div class="kpi-value">5</div>
+    <div class="kpi-foot">3 个有效 · 1 个过期 · 1 个停用</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="zap" aria-hidden="true"></span>本月调用</div>
+    <div class="kpi-value">79,510</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+6.2%</span><span>所有密钥合计</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="gauge" aria-hidden="true"></span>当前限流</div>
+    <div class="kpi-value">500<small>/ min</small></div>
+    <div class="kpi-foot">有效密钥平均限流</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="clock" aria-hidden="true"></span>最近使用</div>
+    <div class="kpi-value">09:40</div>
+    <div class="kpi-foot">生产环境密钥</div>
+  </div></div>
+    <div class="mt-16">
+      <section class="panel">
+        <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索密钥名称或前缀…" aria-label="搜索密钥名称或前缀…" data-table-filter="apikeys-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="apikeys-table" data-filter-field="status" aria-label="按状态筛选">
+      <option value="all" selected>全部状态</option><option value="active">有效</option><option value="expired">已过期</option><option value="disabled">已停用</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    
+    
+  </div>
+        <div class="table-wrap">
+    <table class="table table--compact" id="apikeys-table">
+      <thead><tr><th>名称</th><th>密钥</th><th>权限范围</th><th>状态</th><th>限流</th><th>调用次数</th><th>最后使用</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="生产环境密钥 sk-prod-••••••••••••••••••••abc123" data-status="active" ><td class=""><div class="cell-title">生产环境密钥</div><div class="cell-sub">创建人 admin</div></td><td class=""><code class="code">sk-prod-••••••••••••••••••••abc123</code> <button class="text-btn" type="button" data-action="copy" data-copy-text="sk-prod-••••••••••••••••••••abc123">复制</button></td><td class=""><div class="row-wrap"><span class="tag">agent:read</span><span class="tag">conversation:read</span></div></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>有效</span></td><td class="col-num">1000 / min</td><td class="col-num">45,678</td><td class="nowrap muted">2026-12-18 09:40</td><td class="col-actions"><button class="link" type="button" data-action="toast" data-toast-title="已停用密钥" data-toast-meta="生产环境密钥 将无法继续调用接口">停用</button><button class="text-btn is-dark" type="button" data-action="toast" data-toast-title="已撤销密钥" data-toast-meta="演示环境未执行真实撤销">撤销</button></td></tr>
+<tr data-search="测试环境密钥 sk-test-••••••••••••••••••••def456" data-status="active" ><td class=""><div class="cell-title">测试环境密钥</div><div class="cell-sub">创建人 admin</div></td><td class=""><code class="code">sk-test-••••••••••••••••••••def456</code> <button class="text-btn" type="button" data-action="copy" data-copy-text="sk-test-••••••••••••••••••••def456">复制</button></td><td class=""><div class="row-wrap"><span class="tag tag--blue">*</span></div></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>有效</span></td><td class="col-num">100 / min</td><td class="col-num">8,934</td><td class="nowrap muted">2026-12-18 09:15</td><td class="col-actions"><button class="link" type="button" data-action="toast" data-toast-title="已停用密钥" data-toast-meta="测试环境密钥 将无法继续调用接口">停用</button><button class="text-btn is-dark" type="button" data-action="toast" data-toast-title="已撤销密钥" data-toast-meta="演示环境未执行真实撤销">撤销</button></td></tr>
+<tr data-search="第三方集成密钥 sk-intg-••••••••••••••••••••ghi789" data-status="active" ><td class=""><div class="cell-title">第三方集成密钥</div><div class="cell-sub">创建人 admin</div></td><td class=""><code class="code">sk-intg-••••••••••••••••••••ghi789</code> <button class="text-btn" type="button" data-action="copy" data-copy-text="sk-intg-••••••••••••••••••••ghi789">复制</button></td><td class=""><div class="row-wrap"><span class="tag">agent:read</span><span class="tag">agent:test</span></div></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>有效</span></td><td class="col-num">500 / min</td><td class="col-num">23,456</td><td class="nowrap muted">2026-12-17 16:45</td><td class="col-actions"><button class="link" type="button" data-action="toast" data-toast-title="已停用密钥" data-toast-meta="第三方集成密钥 将无法继续调用接口">停用</button><button class="text-btn is-dark" type="button" data-action="toast" data-toast-title="已撤销密钥" data-toast-meta="演示环境未执行真实撤销">撤销</button></td></tr>
+<tr data-search="临时测试密钥 sk-temp-••••••••••••••••••••jkl012" data-status="expired" ><td class=""><div class="cell-title">临时测试密钥</div><div class="cell-sub">创建人 admin</div></td><td class=""><code class="code">sk-temp-••••••••••••••••••••jkl012</code> <button class="text-btn" type="button" data-action="copy" data-copy-text="sk-temp-••••••••••••••••••••jkl012">复制</button></td><td class=""><div class="row-wrap"><span class="tag">agent:read</span></div></td><td class=""><span class="badge badge--warn"><span class="badge-dot"></span>已过期</span></td><td class="col-num">50 / min</td><td class="col-num">234</td><td class="nowrap muted">2026-12-01 10:20</td><td class="col-actions"><button class="link" type="button" data-action="toast" data-toast-title="已停用密钥" data-toast-meta="临时测试密钥 将无法继续调用接口">停用</button><button class="text-btn is-dark" type="button" data-action="toast" data-toast-title="已撤销密钥" data-toast-meta="演示环境未执行真实撤销">撤销</button></td></tr>
+<tr data-search="旧版数据同步密钥 sk-sync-••••••••••••••••••••mno345" data-status="disabled" ><td class=""><div class="cell-title">旧版数据同步密钥</div><div class="cell-sub">创建人 admin</div></td><td class=""><code class="code">sk-sync-••••••••••••••••••••mno345</code> <button class="text-btn" type="button" data-action="copy" data-copy-text="sk-sync-••••••••••••••••••••mno345">复制</button></td><td class=""><div class="row-wrap"><span class="tag">knowledge:read</span></div></td><td class=""><span class="badge badge--neutral">已停用</span></td><td class="col-num">200 / min</td><td class="col-num">1,208</td><td class="nowrap muted">2026-11-28 14:10</td><td class="col-actions"><button class="link" type="button" data-action="toast" data-toast-title="已停用密钥" data-toast-meta="旧版数据同步密钥 将无法继续调用接口">停用</button><button class="text-btn is-dark" type="button" data-action="toast" data-toast-title="已撤销密钥" data-toast-meta="演示环境未执行真实撤销">撤销</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="8"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+        <div class="pagination">
+    <span>共 <strong>5</strong> 条 · 每页 10 条 · 当前显示 <span data-table-count="apikeys-table">5</span> 条</span>
+    <div class="pagination-pages">
+      <button type="button" class="page-btn is-disabled" aria-label="上一页"><span class="icon " data-icon="chevron-left" aria-hidden="true"></span></button>
+      <button type="button" class="page-btn is-active" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 1 页 · 共 5 条">1</button>
+      <button type="button" class="page-btn" aria-label="下一页" data-action="toast" data-toast-title="分页演示" data-toast-meta="已切换到下一页"><span class="icon " data-icon="chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </div>
+      </section>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="apikey-create-modal" hidden role="dialog" aria-modal="true" aria-labelledby="apikey-create-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="apikey-create-modal-title">新建 API 密钥</div>
+          <div class="modal-sub">密钥仅在创建成功时完整展示一次，请妥善保存</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="apikey-create-form" data-success-title="API 密钥已创建" data-success-meta="完整密钥仅在本次展示，请立即保存">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="apikey-name">密钥名称 <span class="req">*</span></label>
+    <input class="input" id="apikey-name" name="apikey-name" type="text" value="" placeholder="例如：生产环境密钥" required  >
+    
+    <div class="field-error">密钥名称不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="apikey-scope">权限范围</label>
+    <span class="select-wrap">
+      <select class="select full" id="apikey-scope" name="apikey-scope" >
+        <option value="readonly" selected>只读 · 仅 read 权限</option><option value="agent_only">仅 Agent 调用</option><option value="all">全部权限</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">权限范围不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="apikey-limit">限流（次 / 分钟）</label>
+    <input class="input" id="apikey-limit" name="apikey-limit" type="number" value="500" placeholder=""   >
+    <div class="hint">超过限流返回 HTTP 429</div>
+    <div class="field-error">限流（次 / 分钟）不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="apikey-expire">有效期</label>
+    <span class="select-wrap">
+      <select class="select full" id="apikey-expire" name="apikey-expire" >
+        <option value="90">90 天</option><option value="180" selected>180 天</option><option value="365">365 天</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">有效期不能为空</div>
+  </div>
+        </div>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>创建后请立即复制并安全保存密钥；平台不会再次展示完整密钥。</div></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="apikey-create-form">生成密钥</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用量统计 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="analytics-usage" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item is-active" href="analytics-usage.html" aria-current="page">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="analytics-usage.html">数据统计</a><span class="crumb-sep">/</span><span class="crumb-current">用量统计</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>数据统计</h1>
+      <p class="subtitle">平台用量、费用与效果评估的统一分析视图</p>
+      
+    </div>
+    <div class="page-head-actions"><div class="segmented"><button type="button" class="is-active" data-action="toast" data-toast-title="周期：近 7 天" data-toast-meta="已展示 12-12 至 12-18 数据">近 7 天</button><button type="button" data-action="toast" data-toast-title="周期：近 30 天" data-toast-meta="已切换至近 30 天视图">近 30 天</button></div><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="报告已生成" data-toast-meta="用量统计 PDF 已加入下载队列"><span class="icon " data-icon="download" aria-hidden="true"></span>导出报告</button></div>
+  </div>
+    <div class="sub-nav">
+    <a class="is-active" href="analytics-usage.html"><span class="icon " data-icon="activity" aria-hidden="true"></span>用量统计</a>
+    <a class="" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>费用分析</a>
+    <a class="" href="analytics-evaluation.html"><span class="icon " data-icon="star" aria-hidden="true"></span>效果评估</a>
+  </div>
+    <div class="kpi-strip kpi-strip--5"><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="activity" aria-hidden="true"></span>总调用量</div>
+    <div class="kpi-value">125,678</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+12.5%</span><span>较上周期</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="zap" aria-hidden="true"></span>总 Token</div>
+    <div class="kpi-value">45.68M</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+8.3%</span><span>输入 + 输出</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>总费用</div>
+    <div class="kpi-value">¥1,234.56</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+5.2%</span><span>按模型价格估算</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="clock" aria-hidden="true"></span>平均响应</div>
+    <div class="kpi-value">1.2<small>s</small></div>
+    <div class="kpi-foot"><span class="delta is-down"><span class="icon icon-sm" data-icon="arrow-down" aria-hidden="true"></span>-0.1s</span><span>较上周期</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="target" aria-hidden="true"></span>成功率</div>
+    <div class="kpi-value">98.5%</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+0.6%</span><span>目标 98%</span></div>
+  </div></div>
+    <div class="analytics-grid mt-16">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="activity" aria-hidden="true"></span>调用量趋势</div>
+      <div class="panel-sub">最近 14 天 · 全部 Agent</div>
+    </div>
+    <div class="row"><span class="badge badge--info">日均 8,977 次</span></div>
+  </div><div class="panel-body"><div class="chart " data-chart="analytics-usage-calls" data-height="230" role="img" aria-label="数据图表"></div></div></section>
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 构成</div>
+      <div class="panel-sub">按模型维度统计</div>
+    </div>
+    
+  </div><div class="panel-body"><div class="donut-wrap"><div class="chart " data-chart="analytics-usage-donut" data-height="168" role="img" aria-label="数据图表"></div><div class="donut-legend">
+          <div class="donut-legend-row"><span class="legend-dot"></span><span class="donut-legend-name">GPT-4o</span><span class="donut-legend-value">42%</span></div>
+          <div class="donut-legend-row"><span class="legend-dot is-sky"></span><span class="donut-legend-name">Claude 3.5 Sonnet</span><span class="donut-legend-value">28%</span></div>
+          <div class="donut-legend-row"><span class="legend-dot is-teal"></span><span class="donut-legend-name">Qwen-72B-Chat</span><span class="donut-legend-value">18%</span></div>
+          <div class="donut-legend-row"><span class="legend-dot is-navy"></span><span class="donut-legend-name">其他模型</span><span class="donut-legend-value">12%</span></div>
+          <div class="hint mt-8">总 Token 45.68M · 其中输入 31.2M / 输出 14.5M</div>
+        </div></div></div></section>
+    </div>
+    <div class="analytics-grid analytics-grid--even">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="bot" aria-hidden="true"></span>Agent 用量 Top 5</div>
+      <div class="panel-sub">按调用量排序</div>
+    </div>
+    <div class="row"><a class="panel-link" href="agents.html">全部 Agent <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a></div>
+  </div><div class="panel-body"><div class="table-wrap"><table class="table table--compact"><thead><tr><th>Agent</th><th>调用量</th><th>Token</th><th>费用</th><th>成功率</th></tr></thead><tbody>
+          <tr><td><a class="cell-title" href="agent-detail.html">智能客服 Agent</a></td><td class="col-num">45,678</td><td class="col-num">12.35M</td><td class="col-num">¥456.78</td><td>98.9%</td></tr>
+          <tr><td><a class="cell-title" href="agent-detail.html">代码审查 Agent</a></td><td class="col-num">23,456</td><td class="col-num">6.79M</td><td class="col-num">¥284.56</td><td>98.2%</td></tr>
+          <tr><td><a class="cell-title" href="agent-detail.html">数据分析 Agent</a></td><td class="col-num">18,765</td><td class="col-num">5.43M</td><td class="col-num">¥187.65</td><td>99.1%</td></tr>
+          <tr><td><a class="cell-title" href="agent-detail.html">内容生成 Agent</a></td><td class="col-num">12,345</td><td class="col-num">3.46M</td><td class="col-num">¥123.45</td><td>97.8%</td></tr>
+          <tr><td><a class="cell-title" href="agent-detail.html">翻译助手 Agent</a></td><td class="col-num">9,876</td><td class="col-num">2.88M</td><td class="col-num">¥98.76</td><td>98.5%</td></tr>
+        </tbody></table></div></div></section>
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="cpu" aria-hidden="true"></span>模型调用分布</div>
+      <div class="panel-sub">调用量、Token 与平均响应</div>
+    </div>
+    <div class="row"><a class="panel-link" href="models.html">模型管理 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a></div>
+  </div><div class="panel-body"><div class="table-wrap"><table class="table table--compact"><thead><tr><th>模型</th><th>调用量</th><th>Token</th><th>费用</th><th>平均响应</th></tr></thead><tbody>
+          <tr><td><span class="cell-title">GPT-4o</span></td><td class="col-num">56,789</td><td class="col-num">18.77M</td><td class="col-num">¥512.40</td><td>1.5s</td></tr>
+          <tr><td><span class="cell-title">Claude 3.5 Sonnet</span></td><td class="col-num">45,678</td><td class="col-num">15.43M</td><td class="col-num">¥356.20</td><td>1.2s</td></tr>
+          <tr><td><span class="cell-title">Qwen-72B-Chat</span></td><td class="col-num">23,456</td><td class="col-num">11.23M</td><td class="col-num">¥184.80</td><td>0.9s</td></tr>
+          <tr><td><span class="cell-title">GPT-4o-mini</span></td><td class="col-num">12,345</td><td class="col-num">4.57M</td><td class="col-num">¥96.30</td><td>0.8s</td></tr>
+        </tbody></table></div></div></section>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

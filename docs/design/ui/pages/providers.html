@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>供应商管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="providers" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item is-active" href="models.html" data-permission="model:read" aria-current="page">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="models.html">模型管理</a><span class="crumb-sep">/</span><span class="crumb-current">供应商管理</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>供应商管理</h1>
+      <p class="subtitle">维护模型供应商的连接配置、API Key 与健康状态</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="models.html" ><span class="icon " data-icon="chevron-left" aria-hidden="true"></span>返回模型管理</a><button type="button" class="btn btn-primary" data-modal-open="provider-add-modal" ><span class="icon " data-icon="plus" aria-hidden="true"></span>添加供应商</button></div>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="cloud" aria-hidden="true"></span>供应商总数</div>
+    <div class="kpi-value">6</div>
+    <div class="kpi-foot">覆盖公有云与本地推理</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="plug" aria-hidden="true"></span>已连接</div>
+    <div class="kpi-value">5</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="check" aria-hidden="true"></span>83%</span><span>健康连接占比</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="cpu" aria-hidden="true"></span>关联模型</div>
+    <div class="kpi-value">8</div>
+    <div class="kpi-foot">全部已完成绑定</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="clock" aria-hidden="true"></span>平均连接延迟</div>
+    <div class="kpi-value">696<small>ms</small></div>
+    <div class="kpi-foot"><span class="delta is-down"><span class="icon icon-sm" data-icon="arrow-down" aria-hidden="true"></span>-45ms</span><span>较昨日</span></div>
+  </div></div>
+    <div class="main-aside mt-16">
+      <section class="panel">
+        <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索供应商或 Endpoint…" aria-label="搜索供应商或 Endpoint…" data-table-filter="providers-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="providers-table" data-filter-field="status" aria-label="按状态筛选">
+      <option value="all" selected>全部状态</option><option value="connected">已连接</option><option value="disconnected">未连接</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    
+    
+  </div>
+        <div class="table-wrap">
+    <table class="table table--compact" id="providers-table">
+      <thead><tr><th>供应商</th><th>Endpoint</th><th>API Key</th><th>模型数</th><th>延迟</th><th>状态</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="OpenAI OA api.openai.com/v1 openai_prod" data-status="connected" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">OA</span><div class="user-cell-copy"><div class="user-cell-name">OpenAI</div><div class="user-cell-sub mono">openai</div></div></div></td><td class=""><span class="mono small muted">api.openai.com/v1</span></td><td class=""><code class="code">openai_prod••••</code></td><td class="col-num">3</td><td class="col-num">820 ms</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已连接</span></td><td class="col-actions"><button class="link" type="button" data-action="run-test" data-toast-title="连接测试完成" data-toast-meta="OpenAI · 响应正常">测试</button><button class="link" type="button" data-modal-open="provider-config-modal">配置</button></td></tr>
+<tr data-search="Anthropic AN api.anthropic.com anthropic_prod" data-status="connected" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">AN</span><div class="user-cell-copy"><div class="user-cell-name">Anthropic</div><div class="user-cell-sub mono">anthropic</div></div></div></td><td class=""><span class="mono small muted">api.anthropic.com</span></td><td class=""><code class="code">anthropic_prod••••</code></td><td class="col-num">2</td><td class="col-num">960 ms</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已连接</span></td><td class="col-actions"><button class="link" type="button" data-action="run-test" data-toast-title="连接测试完成" data-toast-meta="Anthropic · 响应正常">测试</button><button class="link" type="button" data-modal-open="provider-config-modal">配置</button></td></tr>
+<tr data-search="阿里云百炼 AL dashscope.aliyuncs.com aliyun_prod" data-status="connected" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">AL</span><div class="user-cell-copy"><div class="user-cell-name">阿里云百炼</div><div class="user-cell-sub mono">aliyun</div></div></div></td><td class=""><span class="mono small muted">dashscope.aliyuncs.com</span></td><td class=""><code class="code">aliyun_prod••••</code></td><td class="col-num">1</td><td class="col-num">640 ms</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已连接</span></td><td class="col-actions"><button class="link" type="button" data-action="run-test" data-toast-title="连接测试完成" data-toast-meta="阿里云百炼 · 响应正常">测试</button><button class="link" type="button" data-modal-open="provider-config-modal">配置</button></td></tr>
+<tr data-search="Azure OpenAI AZ chenguang.openai.azure.com azure_prod" data-status="connected" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">AZ</span><div class="user-cell-copy"><div class="user-cell-name">Azure OpenAI</div><div class="user-cell-sub mono">azure</div></div></div></td><td class=""><span class="mono small muted">chenguang.openai.azure.com</span></td><td class=""><code class="code">azure_prod••••</code></td><td class="col-num">1</td><td class="col-num">780 ms</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已连接</span></td><td class="col-actions"><button class="link" type="button" data-action="run-test" data-toast-title="连接测试完成" data-toast-meta="Azure OpenAI · 响应正常">测试</button><button class="link" type="button" data-modal-open="provider-config-modal">配置</button></td></tr>
+<tr data-search="本地推理集群 LO llm.internal:8000/v1 内部鉴权" data-status="connected" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">LO</span><div class="user-cell-copy"><div class="user-cell-name">本地推理集群</div><div class="user-cell-sub mono">local</div></div></div></td><td class=""><span class="mono small muted">llm.internal:8000/v1</span></td><td class=""><code class="code">内部鉴权••••</code></td><td class="col-num">1</td><td class="col-num">280 ms</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已连接</span></td><td class="col-actions"><button class="link" type="button" data-action="run-test" data-toast-title="连接测试完成" data-toast-meta="本地推理集群 · 响应正常">测试</button><button class="link" type="button" data-modal-open="provider-config-modal">配置</button></td></tr>
+<tr data-search="自定义接入 CU deepseek-gw.internal/v1 custom_gw" data-status="disconnected" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">CU</span><div class="user-cell-copy"><div class="user-cell-name">自定义接入</div><div class="user-cell-sub mono">custom</div></div></div></td><td class=""><span class="mono small muted">deepseek-gw.internal/v1</span></td><td class=""><code class="code">custom_gw••••</code></td><td class="col-num">1</td><td class="col-num">—</td><td class=""><span class="badge badge--err"><span class="badge-dot"></span>未连接</span></td><td class="col-actions"><button class="link" type="button" data-action="run-test" data-toast-title="连接测试完成" data-toast-meta="自定义接入 · 连接超时，请检查 Endpoint 与 API Key">测试</button><button class="link" type="button" data-modal-open="provider-config-modal">配置</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="7"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+        <div class="pagination">
+    <span>共 <strong>6</strong> 条 · 每页 10 条 · 当前显示 <span data-table-count="providers-table">6</span> 条</span>
+    <div class="pagination-pages">
+      <button type="button" class="page-btn is-disabled" aria-label="上一页"><span class="icon " data-icon="chevron-left" aria-hidden="true"></span></button>
+      <button type="button" class="page-btn is-active" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 1 页 · 共 6 条">1</button>
+      <button type="button" class="page-btn" aria-label="下一页" data-action="toast" data-toast-title="分页演示" data-toast-meta="已切换到下一页"><span class="icon " data-icon="chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </div>
+      </section>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="activity" aria-hidden="true"></span>供应商延迟</div>
+      <div class="panel-sub">最近一次健康检查 · 毫秒</div>
+    </div>
+    
+  </div><div class="panel-body"><div class="chart " data-chart="provider-latency" data-height="160" role="img" aria-label="数据图表"></div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="shield" aria-hidden="true"></span>连接策略</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="stack-sm">
+            <div class="config-summary-row"><span>健康检查间隔</span><strong>每 5 分钟</strong></div>
+            <div class="config-summary-row"><span>超时阈值</span><strong>3 秒</strong></div>
+            <div class="config-summary-row"><span>失败重试</span><strong>1 次</strong></div>
+            <div class="config-summary-row"><span>API Key 展示</span><strong>始终掩码</strong></div>
+          </div></div></section>
+        <div class="notice"><span class="icon " data-icon="info" aria-hidden="true"></span><div>API Key 在列表中仅展示掩码占位，真实值不随响应返回。新增供应商前请确认网络连通性与访问凭据。</div></div>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="provider-add-modal" hidden role="dialog" aria-modal="true" aria-labelledby="provider-add-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="provider-add-modal-title">添加供应商</div>
+          <div class="modal-sub">配置供应商类型、Endpoint 与访问凭据</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="provider-add-form" data-success-title="供应商已添加" data-success-meta="连接测试已加入队列">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="provider-name">供应商名称 <span class="req">*</span></label>
+    <input class="input" id="provider-name" name="provider-name" type="text" value="" placeholder="例如：DeepSeek 网关" required  >
+    
+    <div class="field-error">供应商名称不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="provider-type">供应商类型</label>
+    <span class="select-wrap">
+      <select class="select full" id="provider-type" name="provider-type" >
+        <option value="openai">OpenAI 兼容</option><option value="anthropic">Anthropic</option><option value="aliyun">阿里云百炼</option><option value="azure">Azure OpenAI</option><option value="local">本地部署</option><option value="custom" selected>自定义接入</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">供应商类型不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="provider-endpoint">Endpoint <span class="req">*</span></label>
+    <input class="input" id="provider-endpoint" name="provider-endpoint" type="text" value="" placeholder="https://api.example.com/v1" required  >
+    
+    <div class="field-error">Endpoint不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="provider-key">API Key</label>
+    <input class="input" id="provider-key" name="provider-key" type="password" value="" placeholder="输入访问密钥，保存后仅展示掩码"   >
+    <div class="hint">密钥在数据库内存储，接口响应不返回真实值。</div>
+    <div class="field-error">API Key不能为空</div>
+  </div>
+        </div>
+        <div class="mt-12"><div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>保存前建议先测试连接；若供应商不可达，可在列表页稍后重试。</div></div></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button class="btn btn-secondary" type="button" data-action="toast" data-toast-title="连接测试成功" data-toast-meta="自定义接入 · 响应 620ms">测试连接</button><button type="submit" class="btn btn-primary" form="provider-add-form">保存供应商</button></div>
+    </div>
+  </div><div class="modal" id="provider-config-modal" hidden role="dialog" aria-modal="true" aria-labelledby="provider-config-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="provider-config-modal-title">供应商配置</div>
+          <div class="modal-sub">编辑连接信息与密钥（密钥不回显）</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="provider-config-form" data-success-title="供应商配置已保存" data-success-meta="连接配置已更新">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="provider-edit-name">供应商名称 <span class="req">*</span></label>
+    <input class="input" id="provider-edit-name" name="provider-edit-name" type="text" value="OpenAI" placeholder="" required  >
+    
+    <div class="field-error">供应商名称不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="provider-edit-endpoint">Endpoint <span class="req">*</span></label>
+    <input class="input" id="provider-edit-endpoint" name="provider-edit-endpoint" type="text" value="https://api.openai.com/v1" placeholder="" required  >
+    
+    <div class="field-error">Endpoint不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="provider-edit-key">API Key</label>
+    <input class="input" id="provider-edit-key" name="provider-edit-key" type="password" value="sk-prod-xxxxxxxxxxxx" placeholder=""  readonly >
+    <div class="hint">密钥仅支持重置，不在界面回显。</div>
+    <div class="field-error">API Key不能为空</div>
+  </div>
+        </div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="provider-config-form">保存配置</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

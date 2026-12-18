@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运行监控 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agent-monitor" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item is-active" href="agents.html" data-permission="agent:read" aria-current="page">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="agents.html">Agent 管理</a><span class="crumb-sep">/</span><a href="agent-detail.html">智能客服 Agent</a><span class="crumb-sep">/</span><span class="crumb-current">监控</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>运行监控</h1>
+      <p class="subtitle">智能客服 Agent · 最近 7 天调用、成功率、延迟与异常追踪</p>
+      
+    </div>
+    <div class="page-head-actions"><div class="segmented"><button type="button" class="is-active" data-action="toast" data-toast-title="时间范围：7 天" data-toast-meta="已展示 12-12 至 12-18 的监控数据">7 天</button><button type="button" data-action="toast" data-toast-title="时间范围：24 小时" data-toast-meta="已切换至 24 小时视图">24 小时</button><button type="button" data-action="toast" data-toast-title="时间范围：30 天" data-toast-meta="已切换至 30 天视图">30 天</button></div><button type="button" class="btn btn-secondary" data-action="toast" data-toast-title="监控数据已刷新" data-toast-meta="数据更新于 2026-12-18 09:42"><span class="icon " data-icon="refresh" aria-hidden="true"></span>刷新</button></div>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="activity" aria-hidden="true"></span>7 日调用量</div>
+    <div class="kpi-value">12,847</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+12.5%</span><span>较上周期</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="target" aria-hidden="true"></span>成功率</div>
+    <div class="kpi-value">98.5%</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+0.8%</span><span>目标 95%</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="clock" aria-hidden="true"></span>P95 延迟</div>
+    <div class="kpi-value">1.72<small>s</small></div>
+    <div class="kpi-foot"><span class="delta is-down"><span class="icon icon-sm" data-icon="arrow-down" aria-hidden="true"></span>-0.16s</span><span>较上周期</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="zap" aria-hidden="true"></span>平均 Token / 次</div>
+    <div class="kpi-value">218</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+6</span><span>输入 + 输出</span></div>
+  </div></div>
+    <div class="dashboard-chart-grid mt-16">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="chart" aria-hidden="true"></span>调用量与失败次数</div>
+      <div class="panel-sub">按天统计 · 7 日</div>
+    </div>
+    <div class="row"><span class="legend"><span class="legend-item"><span class="legend-dot"></span>调用量</span><span class="legend-item"><span class="legend-dot is-sky"></span>失败次数</span></span></div>
+  </div><div class="panel-body"><div class="chart " data-chart="agent-monitor-calls" data-height="186" role="img" aria-label="数据图表"></div></div></section>
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="gauge" aria-hidden="true"></span>响应延迟分位</div>
+      <div class="panel-sub">P50 / P95 · 单位：秒</div>
+    </div>
+    <div class="row"><span class="legend"><span class="legend-item"><span class="legend-dot"></span>P50</span><span class="legend-item"><span class="legend-dot is-sky"></span>P95</span></span></div>
+  </div><div class="panel-body"><div class="chart " data-chart="agent-monitor-latency" data-height="186" role="img" aria-label="数据图表"></div></div></section>
+    </div>
+    <div class="main-aside mt-16">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="route" aria-hidden="true"></span>最近调用追踪</div>
+      <div class="panel-sub">最新 5 条请求 · 含延迟与状态码</div>
+    </div>
+    <div class="row"><a class="panel-link" href="conversations.html">全部对话 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a></div>
+  </div><div class="table-wrap">
+    <table class="table table--compact" id="monitor-table">
+      <thead><tr><th>Trace ID</th><th>时间</th><th>用户问题</th><th>延迟</th><th>Token</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr data-search="trace-9f2a 查询退款到账时效" data-status="ok" ><td class=""><code class="code">trace-9f2a</code></td><td class="nowrap muted">10:31:14</td><td class="">查询退款到账时效</td><td class="col-num">1.08 s</td><td class="col-num">172</td><td class=""><span class="badge badge--ok">200</span></td></tr>
+<tr data-search="trace-8c41 查询订单退款进度" data-status="ok" ><td class=""><code class="code">trace-8c41</code></td><td class="nowrap muted">10:31:04</td><td class="">查询订单退款进度</td><td class="col-num">1.24 s</td><td class="col-num">208</td><td class=""><span class="badge badge--ok">200</span></td></tr>
+<tr data-search="trace-7b63 修改收货地址" data-status="ok" ><td class=""><code class="code">trace-7b63</code></td><td class="nowrap muted">10:28:52</td><td class="">修改收货地址</td><td class="col-num">1.42 s</td><td class="col-num">246</td><td class=""><span class="badge badge--ok">200</span></td></tr>
+<tr data-search="trace-6e19 申请开具发票" data-status="warn" ><td class=""><code class="code">trace-6e19</code></td><td class="nowrap muted">10:27:30</td><td class="">申请开具发票</td><td class="col-num">2.16 s</td><td class="col-num">318</td><td class=""><span class="badge badge--warn">200 · 慢</span></td></tr>
+<tr data-search="trace-5d02 退款进度查询（超时重试）" data-status="err" ><td class=""><code class="code">trace-5d02</code></td><td class="nowrap muted">10:24:11</td><td class="">退款进度查询（超时重试）</td><td class="col-num">8.00 s</td><td class="col-num">—</td><td class=""><span class="badge badge--err">504 · 超时</span></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="6"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div></section>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="shield-check" aria-hidden="true"></span>运行健康</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="config-summary-list">
+            <div class="config-summary-row"><span>错误率</span><strong>1.5% · 低于阈值 10%</strong></div>
+            <div class="config-summary-row"><span>工具调用成功率</span><strong>97.8%</strong></div>
+            <div class="config-summary-row"><span>知识库命中率</span><strong>86.4%</strong></div>
+            <div class="config-summary-row"><span>最近 1 次告警</span><strong>2026-12-16 14:32</strong></div>
+          </div></div><div class="panel-foot"><a class="panel-link" href="system-alerts.html">查看告警规则 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a><span>健康</span></div></section>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

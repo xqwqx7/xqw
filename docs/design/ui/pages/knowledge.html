@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item is-active" href="knowledge.html" data-permission="knowledge:read" aria-current="page">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><span class="crumb-current">知识库</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>知识库</h1>
+      <p class="subtitle">管理 RAG 知识库的文档、分段、索引与检索配置</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="knowledge-test.html" ><span class="icon " data-icon="flask" aria-hidden="true"></span>检索测试</a><a class="btn btn-primary" href="knowledge-create.html" ><span class="icon " data-icon="plus" aria-hidden="true"></span>新建知识库</a></div>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="book" aria-hidden="true"></span>知识库总数</div>
+    <div class="kpi-value">8</div>
+    <div class="kpi-foot">6 个就绪 · 1 个索引中 · 1 个异常</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="file" aria-hidden="true"></span>文档总数</div>
+    <div class="kpi-value">3,961</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+124</span><span>本月新增</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="layers" aria-hidden="true"></span>向量 / 分段</div>
+    <div class="kpi-value">138,374</div>
+    <div class="kpi-foot">平均 86 tokens / 段</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="hard-drive" aria-hidden="true"></span>存储空间</div>
+    <div class="kpi-value">6.2 GB</div>
+    <div class="kpi-foot">配额 10 GB · 已用 62%</div>
+  </div></div>
+    <section class="panel mt-16">
+      <div class="toolbar">
+        <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索知识库名称或模型…" aria-label="搜索知识库" data-card-filter="kb-grid"></div>
+        <span class="select-wrap"><select class="select" data-card-select="kb-grid" aria-label="按状态筛选"><option value="all">全部状态</option><option value="ready">就绪</option><option value="indexing">索引中</option><option value="error">异常</option></select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span></span>
+        <div class="toolbar-end"><span class="muted small">共 <strong>8</strong> 个知识库 · 显示 6 个</span></div>
+      </div>
+      <div class="panel-body">
+        <div class="kb-grid" id="kb-grid"><article class="kb-card" data-search="产品知识库 公司产品特性、版本说明与部署指南 text-embedding-3-large" data-status="ready">
+    <div class="kb-card-top">
+      <div class="kb-card-title-row"><span class="kb-icon"><span class="icon " data-icon="book-open" aria-hidden="true"></span></span><div><div class="kb-name"><a href="knowledge-detail.html">产品知识库</a></div><div class="kb-model">text-embedding-3-large</div></div></div>
+      <span class="badge badge--ok"><span class="badge-dot"></span>就绪</span>
+    </div>
+    <div class="kb-desc">公司产品特性、版本说明与部署指南</div>
+    <div class="kb-stats">
+      <div class="kb-stat"><strong>1,247</strong><span>文档</span></div>
+      <div class="kb-stat"><strong>45,678</strong><span>分段 / 向量</span></div>
+      <div class="kb-stat"><strong>2.3 GB</strong><span>存储</span></div>
+    </div>
+    <div class="kb-card-foot">
+      <span class="kb-usage"><span class="icon " data-icon="bot" aria-hidden="true"></span>5 个 Agent 关联</span>
+      <span>更新 12-18 09:12</span>
+      <a class="link" href="knowledge-detail.html">管理</a>
+    </div>
+  </article><article class="kb-card" data-search="客服 FAQ 常见问题和标准答案库，服务一线客服 text-embedding-3-small" data-status="ready">
+    <div class="kb-card-top">
+      <div class="kb-card-title-row"><span class="kb-icon"><span class="icon " data-icon="book-open" aria-hidden="true"></span></span><div><div class="kb-name"><a href="knowledge-detail.html">客服 FAQ</a></div><div class="kb-model">text-embedding-3-small</div></div></div>
+      <span class="badge badge--ok"><span class="badge-dot"></span>就绪</span>
+    </div>
+    <div class="kb-desc">常见问题和标准答案库，服务一线客服</div>
+    <div class="kb-stats">
+      <div class="kb-stat"><strong>856</strong><span>文档</span></div>
+      <div class="kb-stat"><strong>12,340</strong><span>分段 / 向量</span></div>
+      <div class="kb-stat"><strong>156 MB</strong><span>存储</span></div>
+    </div>
+    <div class="kb-card-foot">
+      <span class="kb-usage"><span class="icon " data-icon="bot" aria-hidden="true"></span>3 个 Agent 关联</span>
+      <span>更新 12-17 18:40</span>
+      <a class="link" href="knowledge-detail.html">管理</a>
+    </div>
+  </article><article class="kb-card" data-search="技术文档 系统架构、API 文档与技术规范 text-embedding-3-large" data-status="indexing">
+    <div class="kb-card-top">
+      <div class="kb-card-title-row"><span class="kb-icon"><span class="icon " data-icon="book-open" aria-hidden="true"></span></span><div><div class="kb-name"><a href="knowledge-detail.html">技术文档</a></div><div class="kb-model">text-embedding-3-large</div></div></div>
+      <span class="badge badge--run"><span class="badge-dot"></span>索引中 68%</span>
+    </div>
+    <div class="kb-desc">系统架构、API 文档与技术规范</div>
+    <div class="kb-stats">
+      <div class="kb-stat"><strong>634</strong><span>文档</span></div>
+      <div class="kb-stat"><strong>28,901</strong><span>分段 / 向量</span></div>
+      <div class="kb-stat"><strong>1.8 GB</strong><span>存储</span></div>
+    </div>
+    <div class="kb-card-foot">
+      <span class="kb-usage"><span class="icon " data-icon="bot" aria-hidden="true"></span>2 个 Agent 关联</span>
+      <span>更新 12-18 08:55</span>
+      <a class="link" href="knowledge-detail.html">管理</a>
+    </div>
+  </article><article class="kb-card" data-search="营销素材 品牌文案、活动物料与产品介绍 text-embedding-3-small" data-status="ready">
+    <div class="kb-card-top">
+      <div class="kb-card-title-row"><span class="kb-icon"><span class="icon " data-icon="book-open" aria-hidden="true"></span></span><div><div class="kb-name"><a href="knowledge-detail.html">营销素材</a></div><div class="kb-model">text-embedding-3-small</div></div></div>
+      <span class="badge badge--ok"><span class="badge-dot"></span>就绪</span>
+    </div>
+    <div class="kb-desc">品牌文案、活动物料与产品介绍</div>
+    <div class="kb-stats">
+      <div class="kb-stat"><strong>423</strong><span>文档</span></div>
+      <div class="kb-stat"><strong>19,234</strong><span>分段 / 向量</span></div>
+      <div class="kb-stat"><strong>5.6 GB</strong><span>存储</span></div>
+    </div>
+    <div class="kb-card-foot">
+      <span class="kb-usage"><span class="icon " data-icon="bot" aria-hidden="true"></span>4 个 Agent 关联</span>
+      <span>更新 12-16 15:20</span>
+      <a class="link" href="knowledge-detail.html">管理</a>
+    </div>
+  </article><article class="kb-card" data-search="法律条款 合同模板、合规条款与审核要点 text-embedding-3-small" data-status="error">
+    <div class="kb-card-top">
+      <div class="kb-card-title-row"><span class="kb-icon"><span class="icon " data-icon="book-open" aria-hidden="true"></span></span><div><div class="kb-name"><a href="knowledge-detail.html">法律条款</a></div><div class="kb-model">text-embedding-3-small</div></div></div>
+      <span class="badge badge--err"><span class="badge-dot"></span>索引异常</span>
+    </div>
+    <div class="kb-desc">合同模板、合规条款与审核要点</div>
+    <div class="kb-stats">
+      <div class="kb-stat"><strong>234</strong><span>文档</span></div>
+      <div class="kb-stat"><strong>8,765</strong><span>分段 / 向量</span></div>
+      <div class="kb-stat"><strong>89 MB</strong><span>存储</span></div>
+    </div>
+    <div class="kb-card-foot">
+      <span class="kb-usage"><span class="icon " data-icon="bot" aria-hidden="true"></span>1 个 Agent 关联</span>
+      <span>更新 12-15 11:05</span>
+      <a class="link" href="knowledge-detail.html">管理</a>
+    </div>
+  </article><article class="kb-card" data-search="培训资料 新人培训、产品课程与考试题库 text-embedding-3-small" data-status="ready">
+    <div class="kb-card-top">
+      <div class="kb-card-title-row"><span class="kb-icon"><span class="icon " data-icon="book-open" aria-hidden="true"></span></span><div><div class="kb-name"><a href="knowledge-detail.html">培训资料</a></div><div class="kb-model">text-embedding-3-small</div></div></div>
+      <span class="badge badge--ok"><span class="badge-dot"></span>就绪</span>
+    </div>
+    <div class="kb-desc">新人培训、产品课程与考试题库</div>
+    <div class="kb-stats">
+      <div class="kb-stat"><strong>567</strong><span>文档</span></div>
+      <div class="kb-stat"><strong>23,456</strong><span>分段 / 向量</span></div>
+      <div class="kb-stat"><strong>1.2 GB</strong><span>存储</span></div>
+    </div>
+    <div class="kb-card-foot">
+      <span class="kb-usage"><span class="icon " data-icon="bot" aria-hidden="true"></span>2 个 Agent 关联</span>
+      <span>更新 12-14 14:30</span>
+      <a class="link" href="knowledge-detail.html">管理</a>
+    </div>
+  </article></div>
+        <div class="empty-state is-hidden" data-card-empty="kb-grid"><span class="empty-icon"><span class="icon " data-icon="search" aria-hidden="true"></span></span><strong>未找到匹配的知识库</strong><span>调整搜索关键词或状态筛选后重试。</span></div>
+      </div>
+    </section>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

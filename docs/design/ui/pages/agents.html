@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agents" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item is-active" href="agents.html" data-permission="agent:read" aria-current="page">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><span class="crumb-current">Agent 管理</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>Agent 管理</h1>
+      <p class="subtitle">管理 Agent 全生命周期：创建、配置、测试、发布与监控</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="agent-monitor.html" ><span class="icon " data-icon="monitor" aria-hidden="true"></span>查看监控</a><a class="btn btn-primary" href="agent-create.html" ><span class="icon " data-icon="plus" aria-hidden="true"></span>新建 Agent</a></div>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="bot" aria-hidden="true"></span>Agent 总数</div>
+    <div class="kpi-value">12</div>
+    <div class="kpi-foot">覆盖 5 种类型</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="activity" aria-hidden="true"></span>运行中</div>
+    <div class="kpi-value">8</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+2</span><span>较上周</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="zap" aria-hidden="true"></span>7 日调用总量</div>
+    <div class="kpi-value">53,716</div>
+    <div class="kpi-foot">日均 7,674 次</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="target" aria-hidden="true"></span>平均成功率</div>
+    <div class="kpi-value">95.3%</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+1.2%</span><span>较上周</span></div>
+  </div></div>
+    <div class="mt-16">
+      <section class="panel">
+        <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索 Agent 名称或版本…" aria-label="搜索 Agent 名称或版本…" data-table-filter="agents-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="agents-table" data-filter-field="status" aria-label="按状态筛选">
+      <option value="all" selected>全部状态</option><option value="active">运行中</option><option value="inactive">已停用</option><option value="error">异常</option><option value="draft">草稿</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    <span class="segmented"><a class="is-active" href="agents.html">全部</a><a href="agents.html" data-action="toast" data-toast-title="类型筛选" data-toast-meta="演示环境展示全部 Agent">对话型</a><a href="agents.html" data-action="toast" data-toast-title="类型筛选" data-toast-meta="演示环境展示全部 Agent">工具型</a><a href="agents.html" data-action="toast" data-toast-title="类型筛选" data-toast-meta="演示环境展示全部 Agent">分析型</a></span>
+    
+  </div>
+        <div class="table-wrap">
+    <table class="table " id="agents-table">
+      <thead><tr><th>Agent</th><th>类型</th><th>状态</th><th>成功率</th><th>7 日调用</th><th>版本</th><th>最近更新</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="智能客服 Agent 处理客户咨询、退款与售后问题 对话型 v1.3" data-status="active" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">智</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">智能客服 Agent</a></div><div class="user-cell-sub">处理客户咨询、退款与售后问题</div></div></div></td><td><span class="tag">对话型</span></td><td><span class="badge badge--run"><span class="badge-dot"></span>运行中</span></td><td class="col-num"><strong>98.5%</strong></td><td class="col-num">12,847</td><td class=""><code class="code">v1.3</code></td><td class="nowrap"><span class="muted">2026-12-18 09:42</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="智能客服 Agent">删除</button></td></tr>
+<tr data-search="代码审查 Agent 自动化代码审查与质量检查 工具型 v1.2" data-status="active" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">代</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">代码审查 Agent</a></div><div class="user-cell-sub">自动化代码审查与质量检查</div></div></div></td><td><span class="tag">工具型</span></td><td><span class="badge badge--run"><span class="badge-dot"></span>运行中</span></td><td class="col-num"><strong>97.1%</strong></td><td class="col-num">8,234</td><td class=""><code class="code">v1.2</code></td><td class="nowrap"><span class="muted">2026-12-17 18:20</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="代码审查 Agent">删除</button></td></tr>
+<tr data-search="数据分析 Agent 业务数据分析与可视化报告生成 分析型 v1.1" data-status="active" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">数</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">数据分析 Agent</a></div><div class="user-cell-sub">业务数据分析与可视化报告生成</div></div></div></td><td><span class="tag">分析型</span></td><td><span class="badge badge--run"><span class="badge-dot"></span>运行中</span></td><td class="col-num"><strong>95.2%</strong></td><td class="col-num">5,632</td><td class=""><code class="code">v1.1</code></td><td class="nowrap"><span class="muted">2026-12-17 16:05</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="数据分析 Agent">删除</button></td></tr>
+<tr data-search="翻译助手 Agent 多语言翻译与本地化服务 创作型 v1.0" data-status="inactive" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">翻</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">翻译助手 Agent</a></div><div class="user-cell-sub">多语言翻译与本地化服务</div></div></div></td><td><span class="tag">创作型</span></td><td><span class="badge badge--neutral">已停用</span></td><td class="col-num"><strong>99.1%</strong></td><td class="col-num">4,521</td><td class=""><code class="code">v1.0</code></td><td class="nowrap"><span class="muted">2026-12-16 14:30</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="翻译助手 Agent">删除</button></td></tr>
+<tr data-search="内容生成 Agent 营销文案与社媒内容生成 创作型 v0.9" data-status="draft" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">内</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">内容生成 Agent</a></div><div class="user-cell-sub">营销文案与社媒内容生成</div></div></div></td><td><span class="tag">创作型</span></td><td><span class="badge badge--neutral">草稿</span></td><td class="col-num"><strong>92.8%</strong></td><td class="col-num">3,876</td><td class=""><code class="code">v0.9</code></td><td class="nowrap"><span class="muted">2026-12-16 10:18</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="内容生成 Agent">删除</button></td></tr>
+<tr data-search="工单处理 Agent 工单自动分类与处理流转 对话型 v1.4" data-status="active" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">工</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">工单处理 Agent</a></div><div class="user-cell-sub">工单自动分类与处理流转</div></div></div></td><td><span class="tag">对话型</span></td><td><span class="badge badge--run"><span class="badge-dot"></span>运行中</span></td><td class="col-num"><strong>96.3%</strong></td><td class="col-num">3,654</td><td class=""><code class="code">v1.4</code></td><td class="nowrap"><span class="muted">2026-12-15 17:42</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="工单处理 Agent">删除</button></td></tr>
+<tr data-search="会议纪要 Agent 语音转文字与会议摘要生成 工具型 v1.0" data-status="active" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">会</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">会议纪要 Agent</a></div><div class="user-cell-sub">语音转文字与会议摘要生成</div></div></div></td><td><span class="tag">工具型</span></td><td><span class="badge badge--run"><span class="badge-dot"></span>运行中</span></td><td class="col-num"><strong>94.7%</strong></td><td class="col-num">2,980</td><td class=""><code class="code">v1.0</code></td><td class="nowrap"><span class="muted">2026-12-15 11:10</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="会议纪要 Agent">删除</button></td></tr>
+<tr data-search="数据清洗 Agent 批量数据清洗与格式转换 工作流 v0.8" data-status="error" ><td class=""><div class="user-cell"><span class="avatar avatar--sm">数</span><div class="user-cell-copy"><div class="user-cell-name"><a href="agent-detail.html">数据清洗 Agent</a></div><div class="user-cell-sub">批量数据清洗与格式转换</div></div></div></td><td><span class="tag">工作流</span></td><td><span class="badge badge--err"><span class="badge-dot"></span>异常</span></td><td class="col-num"><strong>93.1%</strong></td><td class="col-num">2,765</td><td class=""><code class="code">v0.8</code></td><td class="nowrap"><span class="muted">2026-12-14 16:28</span></td><td class="col-actions"><a class="link" href="agent-detail.html">详情</a><a class="link" href="agent-test.html">测试</a><a class="link" href="agent-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="agent-delete-modal" data-name="数据清洗 Agent">删除</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="8"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+        <div class="pagination">
+    <span>共 <strong>12</strong> 条 · 每页 8 条 · 当前显示 <span data-table-count="agents-table">8</span> 条</span>
+    <div class="pagination-pages">
+      <button type="button" class="page-btn is-disabled" aria-label="上一页"><span class="icon " data-icon="chevron-left" aria-hidden="true"></span></button>
+      <button type="button" class="page-btn is-active" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 1 页 · 共 12 条">1</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 2 页 · 共 12 条">2</button>
+      <button type="button" class="page-btn" aria-label="下一页" data-action="toast" data-toast-title="分页演示" data-toast-meta="已切换到下一页"><span class="icon " data-icon="chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </div>
+      </section></div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="agent-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="agent-delete-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="agent-delete-modal-title">删除 Agent</div>
+          <div class="modal-sub">此操作不可撤销，请确认影响范围</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><div class="stack-sm">
+        <div class="notice"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span><div>删除 <strong data-modal-name>智能客服 Agent</strong> 后，其全部版本快照、监控记录和关联测试数据将一并移除；已发布到生产环境的调用将立即失效。</div></div>
+        <div class="hint">如仅需暂停服务，建议在详情页点击「停止」。</div>
+      </div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="button" class="btn btn-dark" data-action="toast" data-toast-title="已删除 Agent" data-toast-meta="演示环境未执行真实删除" data-modal-close>确认删除</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="models" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item is-active" href="models.html" data-permission="model:read" aria-current="page">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><span class="crumb-current">模型管理</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>模型管理</h1>
+      <p class="subtitle">管理可用的大模型、能力标签、上下文长度与调用价格</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="providers.html" ><span class="icon " data-icon="plug" aria-hidden="true"></span>供应商管理</a><a class="btn btn-primary" href="model-create.html" ><span class="icon " data-icon="plus" aria-hidden="true"></span>添加模型</a></div>
+  </div>
+    <div class="kpi-strip "><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="cpu" aria-hidden="true"></span>可用模型</div>
+    <div class="kpi-value">8</div>
+    <div class="kpi-foot">覆盖对话、视觉与向量模型</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="cloud" aria-hidden="true"></span>接入供应商</div>
+    <div class="kpi-value">6</div>
+    <div class="kpi-foot">5 个已连接 · 1 个待检查</div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="zap" aria-hidden="true"></span>7 日调用量</div>
+    <div class="kpi-value">96,420</div>
+    <div class="kpi-foot"><span class="delta"><span class="icon icon-sm" data-icon="arrow-up" aria-hidden="true"></span>+9.4%</span><span>较上周</span></div>
+  </div><div class="kpi">
+    <div class="kpi-label"><span class="icon " data-icon="clock" aria-hidden="true"></span>平均响应</div>
+    <div class="kpi-value">1.4<small>s</small></div>
+    <div class="kpi-foot"><span class="delta is-down"><span class="icon icon-sm" data-icon="arrow-down" aria-hidden="true"></span>-0.2s</span><span>较上周</span></div>
+  </div></div>
+    <div class="mt-16">
+      <section class="panel">
+        <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索模型名称或 Model ID…" aria-label="搜索模型名称或 Model ID…" data-table-filter="models-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="models-table" data-filter-field="provider" aria-label="按供应商筛选">
+      <option value="all" selected>全部供应商</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="aliyun">阿里云百炼</option><option value="custom">自定义接入</option><option value="local">本地推理</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    <span class="segmented"><a class="is-active" href="models.html">全部</a><a href="models.html" data-action="toast" data-toast-title="能力筛选" data-toast-meta="已筛选对话模型（原型演示）">对话</a><a href="models.html" data-action="toast" data-toast-title="能力筛选" data-toast-meta="已筛选向量模型（原型演示）">向量</a></span>
+    
+  </div>
+        <div class="table-wrap">
+    <table class="table " id="models-table">
+      <thead><tr><th>模型</th><th>供应商</th><th>能力</th><th>上下文</th><th>价格（输入）</th><th>7 日调用</th><th>状态</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="GPT-4o gpt-4o OpenAI" data-status="available" data-filter-provider="openai"><td class=""><div class="user-cell"><span class="avatar avatar--sm">O</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">GPT-4o</a></div><div class="user-cell-sub mono">gpt-4o</div></div></div></td><td class=""><span class="muted">OpenAI</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">vision</span><span class="model-cap">function_calling</span></div></td><td class="col-num">128K</td><td class=""><div class="price-cell">$2.50<small>输出 $10.00</small></div></td><td class="col-num">8,420</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="Claude 3.5 Sonnet claude-3-5-sonnet Anthropic" data-status="available" data-filter-provider="anthropic"><td class=""><div class="user-cell"><span class="avatar avatar--sm">A</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">Claude 3.5 Sonnet</a></div><div class="user-cell-sub mono">claude-3-5-sonnet</div></div></div></td><td class=""><span class="muted">Anthropic</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">vision</span><span class="model-cap">function_calling</span><span class="muted small">+1</span></div></td><td class="col-num">200K</td><td class=""><div class="price-cell">$3.00<small>输出 $15.00</small></div></td><td class="col-num">6,180</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="GPT-4o-mini gpt-4o-mini OpenAI" data-status="available" data-filter-provider="openai"><td class=""><div class="user-cell"><span class="avatar avatar--sm">O</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">GPT-4o-mini</a></div><div class="user-cell-sub mono">gpt-4o-mini</div></div></div></td><td class=""><span class="muted">OpenAI</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">vision</span></div></td><td class="col-num">128K</td><td class=""><div class="price-cell">$0.15<small>输出 $0.60</small></div></td><td class="col-num">5,240</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="Qwen-72B-Chat qwen-72b-chat 阿里云百炼" data-status="available" data-filter-provider="aliyun"><td class=""><div class="user-cell"><span class="avatar avatar--sm">阿</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">Qwen-72B-Chat</a></div><div class="user-cell-sub mono">qwen-72b-chat</div></div></div></td><td class=""><span class="muted">阿里云百炼</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">function_calling</span></div></td><td class="col-num">32K</td><td class=""><div class="price-cell">¥20 / 1K<small>输出 ¥20 / 1K</small></div></td><td class="col-num">4,860</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="DeepSeek-V3 deepseek-chat 自定义接入" data-status="available" data-filter-provider="custom"><td class=""><div class="user-cell"><span class="avatar avatar--sm">自</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">DeepSeek-V3</a></div><div class="user-cell-sub mono">deepseek-chat</div></div></div></td><td class=""><span class="muted">自定义接入</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">function_calling</span></div></td><td class="col-num">128K</td><td class=""><div class="price-cell">¥2.00<small>输出 ¥8.00</small></div></td><td class="col-num">3,920</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="Claude 3 Haiku claude-3-haiku Anthropic" data-status="available" data-filter-provider="anthropic"><td class=""><div class="user-cell"><span class="avatar avatar--sm">A</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">Claude 3 Haiku</a></div><div class="user-cell-sub mono">claude-3-haiku</div></div></div></td><td class=""><span class="muted">Anthropic</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">vision</span></div></td><td class="col-num">200K</td><td class=""><div class="price-cell">$0.25<small>输出 $1.25</small></div></td><td class="col-num">2,140</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="Llama-3-70B llama-3-70b 本地推理集群" data-status="available" data-filter-provider="local"><td class=""><div class="user-cell"><span class="avatar avatar--sm">本</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">Llama-3-70B</a></div><div class="user-cell-sub mono">llama-3-70b</div></div></div></td><td class=""><span class="muted">本地推理集群</span></td><td class=""><div class="row-wrap"><span class="model-cap is-blue">chat</span><span class="model-cap">function_calling</span></div></td><td class="col-num">8K</td><td class=""><div class="price-cell">免费<small>输出 免费</small></div></td><td class="col-num">1,680</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+<tr data-search="text-embedding-3-large text-embedding-3-large OpenAI" data-status="available" data-filter-provider="openai"><td class=""><div class="user-cell"><span class="avatar avatar--sm">O</span><div class="user-cell-copy"><div class="user-cell-name"><a href="model-edit.html">text-embedding-3-large</a></div><div class="user-cell-sub mono">text-embedding-3-large</div></div></div></td><td class=""><span class="muted">OpenAI</span></td><td class=""><div class="row-wrap"><span class="model-cap">embedding</span></div></td><td class="col-num">8K</td><td class=""><div class="price-cell">$0.13<small>输出 —</small></div></td><td class="col-num">9,760</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>可用</span></td><td class="col-actions"><a class="link" href="model-test.html">测试</a><a class="link" href="model-edit.html">编辑</a><button class="text-btn is-dark" type="button" data-modal-open="model-delete-modal">删除</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="8"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+        <div class="pagination">
+    <span>共 <strong>8</strong> 条 · 每页 10 条 · 当前显示 <span data-table-count="models-table">8</span> 条</span>
+    <div class="pagination-pages">
+      <button type="button" class="page-btn is-disabled" aria-label="上一页"><span class="icon " data-icon="chevron-left" aria-hidden="true"></span></button>
+      <button type="button" class="page-btn is-active" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 1 页 · 共 8 条">1</button>
+      <button type="button" class="page-btn" aria-label="下一页" data-action="toast" data-toast-title="分页演示" data-toast-meta="已切换到下一页"><span class="icon " data-icon="chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </div>
+      </section>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="model-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="model-delete-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="model-delete-modal-title">删除模型</div>
+          <div class="modal-sub">删除前请确认没有 Agent 正在引用该模型</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><div class="notice"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span><div>删除 <strong>GPT-4o</strong> 将影响 4 个已绑定该模型的 Agent，并使其无法继续调用。该操作不可撤销。</div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="button" class="btn btn-dark" data-action="toast" data-toast-title="已删除模型" data-toast-meta="演示环境未执行真实删除" data-modal-close>确认删除</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

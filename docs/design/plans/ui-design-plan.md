@@ -1,11 +1,13 @@
 # UI 页面设计计划书（UI Design Plan）
 
+> **已被取代（2026-12-18）**：本项目 UI 原型与视觉基线已更新为 `docs/design/ui/` 下的淡蓝色系独立静态原型库（HTML / CSS / JS 分文件 + 每页全页高清 PNG，说明见 `docs/design/ui/ChenguangAgentDesign.md`）。本文档中旧暖色令牌（`#2C3E50` / `#EFA47F` / `#D7393B`）、`docs/ui/` 单文件内联原型、1440 基线、240px 侧栏与 56px 顶栏等描述仅作 V2 历史规划参考，不再作为实现或评审依据；**本文元信息与任务步骤中的所有旧设计基线字段均已失效**。页面清单与路由仍与 PRD V3 保持一致。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
 > 文档版本：V1.0 ｜ 编写日期：2026-12-17 ｜ 状态：待评审
 > 需求依据：`docs/prd/PROJECT_SPEC_V2.md`（V2.0）第 5.6、9、10.4 章
 > 关联计划：`architecture-plan.md`、`rbac-plan.md`、各业务模块 `*-plan.md`
-> 设计基线：`docs/design/ui/ChenguangAgentDesign.md`、`docs/ui/ChenguangAgentPrototype.json`、`docs/ui/v1..v9*.html`
+> 设计基线：现行基线为 `docs/design/ui/` 与 `docs/design/ui/ChenguangAgentDesign.md`（旧 `docs/ui/ChenguangAgentPrototype.json`、`docs/ui/v1..v9*.html` 仅作历史参考）
 > 文档性质：**设计计划书，不含实现代码**；本文规定页面设计、交互与原型文件规范。
 
 **Goal:** 定义辰光 Agent 平台 PC Web 端（React 生态）的页面设计基线、静态原型（HTML + CSS + JavaScript）组织规范、设计系统、全量页面清单与菜单级权限联动方案。

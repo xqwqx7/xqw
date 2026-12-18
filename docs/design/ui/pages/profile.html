@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="profile" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><span class="crumb-current">个人中心</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>个人中心</h1>
+      <p class="subtitle">查看个人资料、角色权限与最近操作记录</p>
+      
+    </div>
+    <div class="page-head-actions"><button type="button" class="btn btn-secondary" data-modal-open="profile-edit-modal" ><span class="icon " data-icon="edit" aria-hidden="true"></span>编辑资料</button><a class="btn btn-primary" href="settings.html" ><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a></div>
+  </div>
+    <div class="main-aside">
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="user" aria-hidden="true"></span>基本信息</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="profile-hero">
+            <span class="profile-avatar" data-role-avatar>管</span>
+            <div>
+              <div class="entity-title"><span data-role-name>系统管理员</span><span class="badge badge--info"><span class="badge-dot"></span>超级管理员</span></div>
+              <div class="entity-desc" data-role-email>admin@example.com</div>
+              <div class="entity-meta"><span class="entity-meta-item"><span class="icon " data-icon="shield-check" aria-hidden="true"></span>is_superuser = true</span><span class="entity-meta-item"><span class="icon " data-icon="clock" aria-hidden="true"></span>最后登录 2026-12-18 09:30</span></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="kv-grid kv-grid--3">
+            <div class="kv"><dt>用户名</dt><dd class="is-mono">admin</dd></div>
+            <div class="kv"><dt>所属部门</dt><dd class="is-normal">平台技术部</dd></div>
+            <div class="kv"><dt>角色</dt><dd class=""><span class="badge badge--info">admin</span> <span class="badge badge--info">超级管理员</span></dd></div>
+            <div class="kv"><dt>账号状态</dt><dd class="is-normal"><span class="badge badge--ok"><span class="badge-dot"></span>已启用</span></dd></div>
+            <div class="kv"><dt>创建时间</dt><dd class="is-normal">2026-01-01 00:00</dd></div>
+            <div class="kv"><dt>最近更新</dt><dd class="is-normal">2026-12-18 09:30</dd></div>
+          </div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="activity" aria-hidden="true"></span>最近操作</div>
+      <div class="panel-sub">最近 7 天操作频次与关键记录</div>
+    </div>
+    <div class="row"><a class="panel-link" href="system-audit.html">审计日志 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a></div>
+  </div><div class="panel-body"><div class="chart " data-chart="profile-activity" data-height="120" role="img" aria-label="数据图表"></div>
+          <div class="rank-list">
+            <div class="rank-row"><span class="rank-index">1</span><div class="rank-main"><div class="rank-name">发布 Agent 新版本 · 智能客服 Agent v1.3</div><div class="rank-meta">2026-12-18 09:22 · agent:publish</div></div><span class="badge badge--ok">成功</span></div>
+            <div class="rank-row"><span class="rank-index">2</span><div class="rank-main"><div class="rank-name">调整角色权限 · operator 绑定 34 个权限码</div><div class="rank-meta">2026-12-17 16:40 · role:assign_permissions</div></div><span class="badge badge--ok">成功</span></div>
+            <div class="rank-row"><span class="rank-index">3</span><div class="rank-main"><div class="rank-name">上传知识库文档 · 企业版部署指南.pdf</div><div class="rank-meta">2026-12-17 11:08 · knowledge:upload</div></div><span class="badge badge--ok">成功</span></div>
+          </div></div></section>
+      </div>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="shield" aria-hidden="true"></span>角色与权限</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="stack-sm">
+            <div class="row-between"><span class="muted small">权限判断语义</span><code class="code">is_superuser || permissions</code></div>
+            <div class="config-summary-row"><span>超级管理员属性</span><strong>已开启 · 无条件放行</strong></div>
+            <div class="config-summary-row"><span>绑定角色</span><strong><span class="badge badge--info">admin</span> 管理员</strong></div>
+            <div class="config-summary-row"><span>角色权限码</span><strong>48 / 48 个</strong></div>
+            <div class="config-summary-row"><span>覆盖模块</span><strong>9 个业务与系统模块</strong></div>
+            <div><div class="progress"><div class="progress-fill is-teal" data-progress="100"></div></div></div>
+            <div class="hint">权限调整后下一次请求即生效，不做跨请求缓存。</div>
+          </div></div><div class="panel-foot"><a class="panel-link" href="system-roles.html">查看角色矩阵 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a><span>最近校验 09:42</span></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="lock" aria-hidden="true"></span>账号安全</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="config-summary-list">
+            <div class="config-summary-row"><span>登录密码</span><strong>已设置 · bcrypt 加密</strong></div>
+            <div class="config-summary-row"><span>最近修改密码</span><strong>2026-11-02 14:20</strong></div>
+            <div class="config-summary-row"><span>JWT 有效期</span><strong>30 分钟 · HS256</strong></div>
+            <div class="config-summary-row"><span>图形验证码</span><strong>已开启 · 5 分钟有效</strong></div>
+          </div></div><div class="panel-foot"><button type="button" class="btn btn-secondary btn-sm" data-action="toast" data-toast-title="修改密码" data-toast-meta="演示环境不修改真实密码"><span class="icon " data-icon="key" aria-hidden="true"></span>修改密码</button><button class="text-btn is-dark" type="button" data-action="logout">退出登录</button></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="sparkles" aria-hidden="true"></span>快捷入口</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="quick-grid">
+            <a class="quick-link" href="system-audit.html"><span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志<small>查看操作记录</small></span></a>
+            <a class="quick-link" href="system-roles.html"><span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理<small>48 个权限码</small></span></a>
+            <a class="quick-link" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span><span>个人设置<small>偏好与通知</small></span></a>
+            <a class="quick-link" href="login.html"><span class="icon " data-icon="logout" aria-hidden="true"></span><span>切换账号<small>返回登录页</small></span></a>
+          </div></div></section>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="profile-edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="profile-edit-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="profile-edit-modal-title">编辑资料</div>
+          <div class="modal-sub">更新后将同步到个人中心与用户列表</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="profile-edit-form" data-success-title="资料已更新" data-success-meta="个人资料已同步">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="profile-username">用户名</label>
+    <input class="input" id="profile-username" name="profile-username" type="text" value="admin" placeholder=""  readonly >
+    <div class="hint">用户名创建后不可修改</div>
+    <div class="field-error">用户名不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="profile-email">邮箱 <span class="req">*</span></label>
+    <input class="input" id="profile-email" name="profile-email" type="email" value="admin@example.com" placeholder="" required  >
+    
+    <div class="field-error">邮箱不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="profile-name">显示名称 <span class="req">*</span></label>
+    <input class="input" id="profile-name" name="profile-name" type="text" value="系统管理员" placeholder="" required  >
+    
+    <div class="field-error">显示名称不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="profile-dept">所属部门</label>
+    <input class="input" id="profile-dept" name="profile-dept" type="text" value="平台技术部" placeholder=""   >
+    
+    <div class="field-error">所属部门不能为空</div>
+  </div>
+        </div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="profile-edit-form">保存更改</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

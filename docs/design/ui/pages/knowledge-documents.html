@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文档管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge-documents" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item is-active" href="knowledge.html" data-permission="knowledge:read" aria-current="page">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="knowledge.html">知识库</a><span class="crumb-sep">/</span><a href="knowledge-detail.html">产品知识库</a><span class="crumb-sep">/</span><span class="crumb-current">文档</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>文档管理</h1>
+      <p class="subtitle">产品知识库 · 上传、解析、分段与重试失败文档</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="knowledge-detail.html" ><span class="icon " data-icon="chevron-left" aria-hidden="true"></span>返回概览</a><button type="button" class="btn btn-primary" data-modal-open="doc-upload-modal" ><span class="icon " data-icon="upload" aria-hidden="true"></span>上传文档</button></div>
+  </div>
+    <div class="panel mb-16"><div class="tabs">
+  <a class="tab" href="knowledge-detail.html">概览</a>
+  <a class="tab is-active" href="knowledge-documents.html">文档 <span class="count">1,247</span></a>
+  <a class="tab" href="knowledge-segments.html">分段 <span class="count">45,678</span></a>
+  <a class="tab" href="knowledge-test.html">检索测试</a>
+</div></div>
+    <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>当前版本上传后的异步分段处理尚未落地：新文档会停留在「待处理」。可点击「重试」模拟重新处理，后续将接入真实的解析与向量化任务。</div></div>
+    <section class="panel mt-16">
+      <div class="panel-body">
+        <div class="upload-zone" data-modal-open="doc-upload-modal" role="button" tabindex="0">
+          <span class="upload-icon"><span class="icon " data-icon="upload" aria-hidden="true"></span></span>
+          <strong>拖拽文件到此处，或点击选择文件</strong>
+          <span>支持 PDF、DOCX、MD、TXT、HTML、CSV · 单文件不超过 50 MB · 文件存储至 MinIO</span>
+        </div>
+      </div>
+      <div class="toolbar">
+    <div class="search-box"><span class="icon " data-icon="search" aria-hidden="true"></span><input type="search" placeholder="搜索文档名称或类型…" aria-label="搜索文档名称或类型…" data-table-filter="documents-table"></div>
+    <span class="select-wrap">
+    <select class="select" data-table-select="documents-table" data-filter-field="status" aria-label="按状态筛选">
+      <option value="all" selected>全部状态</option><option value="completed">已完成</option><option value="processing">处理中</option><option value="pending">待处理</option><option value="failed">处理失败</option>
+    </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+  </span>
+    
+    <div class="toolbar-end row"><span class="muted small">共 1,247 个文档</span></div>
+  </div>
+      <div class="table-wrap">
+    <table class="table table--compact" id="documents-table">
+      <thead><tr><th>文档</th><th>分段数</th><th>处理状态</th><th>上传时间</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="企业版部署指南_v3.2.pdf PDF" data-status="completed" ><td class=""><div class="user-cell"><span class="avatar avatar--sm"><span class="icon icon-sm" data-icon="file" aria-hidden="true"></span></span><div class="user-cell-copy"><div class="user-cell-name">企业版部署指南_v3.2.pdf</div><div class="user-cell-sub">PDF · 2.4 MB</div></div></div></td><td class="col-num">128</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已完成</span></td><td class="nowrap muted">2026-12-18 09:12</td><td class="col-actions"><a class="link" href="knowledge-segments.html">查看分段</a><button class="text-btn is-dark" type="button" data-modal-open="doc-delete-modal">删除</button></td></tr>
+<tr data-search="Agent 权限治理白皮书.docx DOCX" data-status="completed" ><td class=""><div class="user-cell"><span class="avatar avatar--sm"><span class="icon icon-sm" data-icon="file" aria-hidden="true"></span></span><div class="user-cell-copy"><div class="user-cell-name">Agent 权限治理白皮书.docx</div><div class="user-cell-sub">DOCX · 1.8 MB</div></div></div></td><td class="col-num">86</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已完成</span></td><td class="nowrap muted">2026-12-17 16:40</td><td class="col-actions"><a class="link" href="knowledge-segments.html">查看分段</a><button class="text-btn is-dark" type="button" data-modal-open="doc-delete-modal">删除</button></td></tr>
+<tr data-search="产品功能清单_2026Q4.md MD" data-status="completed" ><td class=""><div class="user-cell"><span class="avatar avatar--sm"><span class="icon icon-sm" data-icon="file" aria-hidden="true"></span></span><div class="user-cell-copy"><div class="user-cell-name">产品功能清单_2026Q4.md</div><div class="user-cell-sub">MD · 42 KB</div></div></div></td><td class="col-num">24</td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已完成</span></td><td class="nowrap muted">2026-12-17 11:08</td><td class="col-actions"><a class="link" href="knowledge-segments.html">查看分段</a><button class="text-btn is-dark" type="button" data-modal-open="doc-delete-modal">删除</button></td></tr>
+<tr data-search="单点登录配置手册.pdf PDF" data-status="processing" ><td class=""><div class="user-cell"><span class="avatar avatar--sm"><span class="icon icon-sm" data-icon="file" aria-hidden="true"></span></span><div class="user-cell-copy"><div class="user-cell-name">单点登录配置手册.pdf</div><div class="user-cell-sub">PDF · 3.1 MB</div></div></div></td><td class="col-num">0</td><td class=""><span class="badge badge--run"><span class="badge-dot"></span>处理中 64%</span></td><td class="nowrap muted">2026-12-18 09:40</td><td class="col-actions"><a class="link" href="knowledge-segments.html">查看分段</a><button class="text-btn is-dark" type="button" data-modal-open="doc-delete-modal">删除</button></td></tr>
+<tr data-search="客户成功案例集_2026.csv CSV" data-status="pending" ><td class=""><div class="user-cell"><span class="avatar avatar--sm"><span class="icon icon-sm" data-icon="file" aria-hidden="true"></span></span><div class="user-cell-copy"><div class="user-cell-name">客户成功案例集_2026.csv</div><div class="user-cell-sub">CSV · 860 KB</div></div></div></td><td class="col-num">0</td><td class=""><span class="badge badge--warn"><span class="badge-dot"></span>待处理</span></td><td class="nowrap muted">2026-12-18 09:44</td><td class="col-actions"><a class="link" href="knowledge-segments.html">查看分段</a><button class="link" type="button" data-action="run-test" data-toast-title="已提交重试" data-toast-meta="文档已重新进入处理队列">重试</button><button class="text-btn is-dark" type="button" data-modal-open="doc-delete-modal">删除</button></td></tr>
+<tr data-search="旧版部署说明_v2.8.pdf PDF" data-status="failed" ><td class=""><div class="user-cell"><span class="avatar avatar--sm"><span class="icon icon-sm" data-icon="file" aria-hidden="true"></span></span><div class="user-cell-copy"><div class="user-cell-name">旧版部署说明_v2.8.pdf</div><div class="user-cell-sub">PDF · 2.0 MB</div></div></div></td><td class="col-num">—</td><td class=""><span class="badge badge--err"><span class="badge-dot"></span>处理失败</span></td><td class="nowrap muted">2026-12-16 14:20</td><td class="col-actions"><a class="link" href="knowledge-segments.html">查看分段</a><button class="link" type="button" data-action="run-test" data-toast-title="已提交重试" data-toast-meta="文档已重新进入处理队列">重试</button><button class="text-btn is-dark" type="button" data-modal-open="doc-delete-modal">删除</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="5"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+      <div class="pagination">
+    <span>共 <strong>1,247</strong> 条 · 每页 20 条 · 当前显示 <span data-table-count="documents-table">6</span> 条</span>
+    <div class="pagination-pages">
+      <button type="button" class="page-btn is-disabled" aria-label="上一页"><span class="icon " data-icon="chevron-left" aria-hidden="true"></span></button>
+      <button type="button" class="page-btn is-active" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 1 页 · 共 1247 条">1</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 2 页 · 共 1247 条">2</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 3 页 · 共 1247 条">3</button><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 4 页 · 共 1247 条">4</button><span class="muted small">…</span><button type="button" class="page-btn" data-action="toast" data-toast-title="分页演示" data-toast-meta="第 63 页 · 共 1247 条">63</button>
+      <button type="button" class="page-btn" aria-label="下一页" data-action="toast" data-toast-title="分页演示" data-toast-meta="已切换到下一页"><span class="icon " data-icon="chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </div>
+    </section>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="doc-upload-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-upload-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="doc-upload-modal-title">上传文档</div>
+          <div class="modal-sub">上传至产品知识库 · 支持多文件选择</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="doc-upload-form" data-success-title="文档已上传" data-success-meta="已进入待处理队列，稍后刷新查看分段状态">
+        <div class="upload-zone">
+          <span class="upload-icon"><span class="icon " data-icon="upload" aria-hidden="true"></span></span>
+          <strong>点击选择文件，或将文件拖拽到此处</strong>
+          <span>支持 PDF、DOCX、MD、TXT、HTML、CSV · 单文件不超过 50 MB</span>
+        </div>
+        <div class="config-summary-row mt-12"><span>目标知识库</span><strong>产品知识库</strong></div>
+        <div class="config-summary-row"><span>分段策略</span><strong>固定长度 512 / 重叠 64</strong></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="doc-upload-form"><span class="icon " data-icon="upload" aria-hidden="true"></span>开始上传</button></div>
+    </div>
+  </div><div class="modal" id="doc-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-delete-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="doc-delete-modal-title">删除文档</div>
+          <div class="modal-sub">此操作不可撤销</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><div class="notice"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span><div>删除文档将同时移除其 MinIO 存储文件、全部分段与向量索引；关联 Agent 将无法再检索到该文档内容。</div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="button" class="btn btn-dark" data-action="toast" data-toast-title="已删除文档" data-toast-meta="演示环境未执行真实删除" data-modal-close>确认删除</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

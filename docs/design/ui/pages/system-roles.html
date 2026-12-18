@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-roles" data-page-permission="role:read" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item is-active" href="system-roles.html" data-permission="role:read" aria-current="page">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item" href="system-alerts.html">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="dashboard.html">系统管理</a><span class="crumb-sep">/</span><span class="crumb-current">角色管理</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-content"><div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>角色管理</h1>
+      <p class="subtitle">维护角色与权限码绑定；权限调整后下一次请求即生效，不做跨请求缓存</p>
+      
+    </div>
+    <div class="page-head-actions"><a class="btn btn-secondary" href="system-permissions.html" ><span class="icon " data-icon="key" aria-hidden="true"></span>权限码清单</a><button type="button" class="btn btn-primary" data-modal-open="role-create-modal" ><span class="icon " data-icon="plus" aria-hidden="true"></span>新建角色</button></div>
+  </div>
+    <div class="notice"><span class="icon " data-icon="shield" aria-hidden="true"></span><div>超级管理员通过账号属性 <code class="code">users.is_superuser=true</code> 表达，<strong>不建为角色</strong>。系统预设 admin / operator / viewer 三个内置角色，装好即用；当前种子目标为 48 / 34 / 9 个权限码。</div></div>
+    <div class="grid-3 mt-16"><article class="role-card role-card--primary">
+    <div class="role-card-head">
+      <div><div class="role-card-name">管理员</div><div class="role-card-code">roles.code = 'admin'</div></div>
+      <span class="badge badge--info"><span class="badge-dot"></span>内置角色</span>
+    </div>
+    <div class="role-card-desc">日常管理角色，拥有全部 48 个权限码，覆盖业务与系统管理模块。</div>
+    <div class="row-wrap"><span class="tag tag--blue">业务全量</span><span class="tag tag--blue">系统管理</span></div>
+    <div class="role-stat-row">
+      <div><strong>48</strong>权限码</div>
+      <div><strong>2</strong>用户数</div>
+      <div><strong>9</strong>模块</div>
+    </div>
+    <div class="role-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-modal-open="role-perm-modal" data-role-code="admin" data-role-label="管理员 admin"><span class="icon " data-icon="key" aria-hidden="true"></span>分配权限</button>
+      <button class="text-btn" type="button" data-modal-open="role-edit-modal">编辑</button>
+      <button class="text-btn is-dark" type="button" data-modal-open="role-delete-modal">删除</button>
+    </div>
+  </article><article class="role-card ">
+    <div class="role-card-head">
+      <div><div class="role-card-name">运营人员</div><div class="role-card-code">roles.code = 'operator'</div></div>
+      <span class="badge badge--info"><span class="badge-dot"></span>内置角色</span>
+    </div>
+    <div class="role-card-desc">管业务、不管系统。拥有 provider / model / prompt / knowledge / tool / agent 全部 34 个权限码。</div>
+    <div class="row-wrap"><span class="tag">业务全量</span><span class="tag">无系统管理</span></div>
+    <div class="role-stat-row">
+      <div><strong>34</strong>权限码</div>
+      <div><strong>5</strong>用户数</div>
+      <div><strong>6</strong>模块</div>
+    </div>
+    <div class="role-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-modal-open="role-perm-modal" data-role-code="operator" data-role-label="运营人员 operator"><span class="icon " data-icon="key" aria-hidden="true"></span>分配权限</button>
+      <button class="text-btn" type="button" data-modal-open="role-edit-modal">编辑</button>
+      <button class="text-btn is-dark" type="button" data-modal-open="role-delete-modal">删除</button>
+    </div>
+  </article><article class="role-card ">
+    <div class="role-card-head">
+      <div><div class="role-card-name">只读用户</div><div class="role-card-code">roles.code = 'viewer'</div></div>
+      <span class="badge badge--info"><span class="badge-dot"></span>内置角色</span>
+    </div>
+    <div class="role-card-desc">看数据、不改动。9 个模块仅 read 权限码，任何写操作均由后端返回 403。</div>
+    <div class="row-wrap"><span class="tag">只读</span><span class="tag">9 个 read</span></div>
+    <div class="role-stat-row">
+      <div><strong>9</strong>权限码</div>
+      <div><strong>5</strong>用户数</div>
+      <div><strong>9</strong>只读模块</div>
+    </div>
+    <div class="role-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-modal-open="role-perm-modal" data-role-code="viewer" data-role-label="只读用户 viewer"><span class="icon " data-icon="key" aria-hidden="true"></span>分配权限</button>
+      <button class="text-btn" type="button" data-modal-open="role-edit-modal">编辑</button>
+      <button class="text-btn is-dark" type="button" data-modal-open="role-delete-modal">删除</button>
+    </div>
+  </article></div>
+    <div class="main-aside mt-16">
+      <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="table" aria-hidden="true"></span>权限矩阵概览</div>
+      <div class="panel-sub">模块 × 内置角色 · 单元格为绑定权限码数量</div>
+    </div>
+    <div class="row"><span class="legend"><span class="legend-item"><span class="legend-dot"></span>admin</span><span class="legend-item"><span class="legend-dot is-sky"></span>operator</span><span class="legend-item"><span class="legend-dot is-teal"></span>viewer</span></span></div>
+  </div><div class="table-wrap"><table class="table table--compact"><thead><tr><th>模块</th><th>admin</th><th>operator</th><th>viewer</th></tr></thead><tbody><tr><td class="cell-title">用户 user</td><td class="col-num">5</td><td class="col-num">0</td><td class="col-num">1</td></tr><tr><td class="cell-title">角色 role</td><td class="col-num">5</td><td class="col-num">0</td><td class="col-num">1</td></tr><tr><td class="cell-title">权限 permission</td><td class="col-num">4</td><td class="col-num">0</td><td class="col-num">1</td></tr><tr><td class="cell-title">供应商 provider</td><td class="col-num">5</td><td class="col-num">5</td><td class="col-num">1</td></tr><tr><td class="cell-title">模型 model</td><td class="col-num">5</td><td class="col-num">5</td><td class="col-num">1</td></tr><tr><td class="cell-title">Prompt prompt</td><td class="col-num">6</td><td class="col-num">6</td><td class="col-num">1</td></tr><tr><td class="cell-title">知识库 knowledge</td><td class="col-num">6</td><td class="col-num">6</td><td class="col-num">1</td></tr><tr><td class="cell-title">工具 tool</td><td class="col-num">5</td><td class="col-num">5</td><td class="col-num">1</td></tr><tr><td class="cell-title">Agent agent</td><td class="col-num">7</td><td class="col-num">7</td><td class="col-num">1</td></tr><tr><td class="cell-title">合计</td><td class="col-num"><strong>48</strong></td><td class="col-num"><strong>34</strong></td><td class="col-num"><strong>9</strong></td></tr></tbody></table></div></section>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="shield-check" aria-hidden="true"></span>角色规则</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="stack-sm">
+            <div class="row"><span class="icon icon-sm" data-icon="check-circle" aria-hidden="true"></span><span class="small">多角色权限取并集并去重</span></div>
+            <div class="row"><span class="icon icon-sm" data-icon="check-circle" aria-hidden="true"></span><span class="small">接口声明单一主权限码，硬约束在后端</span></div>
+            <div class="row"><span class="icon icon-sm" data-icon="check-circle" aria-hidden="true"></span><span class="small">未登录返回 HTTP 401，无权限返回 HTTP 403</span></div>
+            <div class="row"><span class="icon icon-sm" data-icon="info" aria-hidden="true"></span><span class="small muted">不允许取消自己的最后一个管理员角色（服务端兜底）</span></div>
+          </div></div><div class="panel-foot"><a class="panel-link" href="system-permissions.html">查看 48 个权限码 <span class="icon " data-icon="chevron-right" aria-hidden="true"></span></a><span>最近更新 12-17</span></div></section>
+      </div>
+    </div></div>
+<div class="forbidden" hidden>
+    <span class="forbidden-mark"><span class="icon " data-icon="lock" aria-hidden="true"></span></span>
+    <h2>无权限访问此页面</h2>
+    <p>当前角色缺少权限码 <code>role:read</code>，页面数据未发起请求。请切换角色视图，或联系管理员调整角色权限。</p>
+    <div class="row">
+      <a class="btn btn-primary" href="dashboard.html" ><span class="icon " data-icon="dashboard" aria-hidden="true"></span>返回工作台</a>
+      <a class="btn btn-secondary" href="login.html" ><span class="icon " data-icon="logout" aria-hidden="true"></span>切换登录账号</a>
+    </div>
+  </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="role-perm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="role-perm-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="role-perm-modal-title">分配权限 · <span data-modal-role-name>管理员 admin</span></div>
+          <div class="modal-sub">勾选该角色可使用的权限码；保存后对该角色下所有用户立即生效</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="role-perm-form" data-success-title="权限已保存" data-success-meta="角色权限清单已更新">
+        <div class="row-between mb-12"><span class="muted small" data-perm-count>已选 48 / 48 个权限码</span><div class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="perm-bulk" data-bulk="all">全选</button><button class="btn btn-ghost btn-sm" type="button" data-action="perm-bulk" data-bulk="none">清空</button></div></div>
+        <div class="perm-tree"><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 用户管理 <span class="perm-group-count">5 项</span></label>
+      <span class="tag tag--blue">user</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="user:create" checked><span class="check-copy">用户 · 创建 <code>user:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="user:read" checked><span class="check-copy">用户 · 查看 <code>user:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="user:update" checked><span class="check-copy">用户 · 修改 <code>user:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="user:delete" checked><span class="check-copy">用户 · 删除 <code>user:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="user:assign_roles" checked><span class="check-copy">用户 · 分配角色 <code>user:assign_roles</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 角色管理 <span class="perm-group-count">5 项</span></label>
+      <span class="tag tag--blue">role</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="role:create" checked><span class="check-copy">角色 · 创建 <code>role:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="role:read" checked><span class="check-copy">角色 · 查看 <code>role:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="role:update" checked><span class="check-copy">角色 · 修改 <code>role:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="role:delete" checked><span class="check-copy">角色 · 删除 <code>role:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="role:assign_permissions" checked><span class="check-copy">角色 · 分配权限 <code>role:assign_permissions</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 权限管理 <span class="perm-group-count">4 项</span></label>
+      <span class="tag tag--blue">permission</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="permission:create" checked><span class="check-copy">权限 · 创建 <code>permission:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="permission:read" checked><span class="check-copy">权限 · 查看 <code>permission:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="permission:update" checked><span class="check-copy">权限 · 修改 <code>permission:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="permission:delete" checked><span class="check-copy">权限 · 删除 <code>permission:delete</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 供应商 <span class="perm-group-count">5 项</span></label>
+      <span class="tag tag--blue">provider</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="provider:create" checked><span class="check-copy">供应商 · 创建 <code>provider:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="provider:read" checked><span class="check-copy">供应商 · 查看 <code>provider:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="provider:update" checked><span class="check-copy">供应商 · 修改 <code>provider:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="provider:delete" checked><span class="check-copy">供应商 · 删除 <code>provider:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="provider:test" checked><span class="check-copy">供应商 · 测试 <code>provider:test</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 模型管理 <span class="perm-group-count">5 项</span></label>
+      <span class="tag tag--blue">model</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="model:create" checked><span class="check-copy">模型 · 创建 <code>model:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="model:read" checked><span class="check-copy">模型 · 查看 <code>model:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="model:update" checked><span class="check-copy">模型 · 修改 <code>model:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="model:delete" checked><span class="check-copy">模型 · 删除 <code>model:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="model:test" checked><span class="check-copy">模型 · 测试 <code>model:test</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> Prompt 管理 <span class="perm-group-count">6 项</span></label>
+      <span class="tag tag--blue">prompt</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="prompt:create" checked><span class="check-copy">Prompt  · 创建 <code>prompt:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="prompt:read" checked><span class="check-copy">Prompt  · 查看 <code>prompt:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="prompt:update" checked><span class="check-copy">Prompt  · 修改 <code>prompt:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="prompt:delete" checked><span class="check-copy">Prompt  · 删除 <code>prompt:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="prompt:publish" checked><span class="check-copy">Prompt  · 发布 <code>prompt:publish</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="prompt:rollback" checked><span class="check-copy">Prompt  · 回滚 <code>prompt:rollback</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 知识库 <span class="perm-group-count">6 项</span></label>
+      <span class="tag tag--blue">knowledge</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="knowledge:create" checked><span class="check-copy">知识库 · 创建 <code>knowledge:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="knowledge:read" checked><span class="check-copy">知识库 · 查看 <code>knowledge:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="knowledge:update" checked><span class="check-copy">知识库 · 修改 <code>knowledge:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="knowledge:delete" checked><span class="check-copy">知识库 · 删除 <code>knowledge:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="knowledge:upload" checked><span class="check-copy">知识库 · 上传文档 <code>knowledge:upload</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="knowledge:test" checked><span class="check-copy">知识库 · 测试 <code>knowledge:test</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> 工具管理 <span class="perm-group-count">5 项</span></label>
+      <span class="tag tag--blue">tool</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="tool:create" checked><span class="check-copy">工具 · 创建 <code>tool:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="tool:read" checked><span class="check-copy">工具 · 查看 <code>tool:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="tool:update" checked><span class="check-copy">工具 · 修改 <code>tool:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="tool:delete" checked><span class="check-copy">工具 · 删除 <code>tool:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="tool:test" checked><span class="check-copy">工具 · 测试 <code>tool:test</code></span></label>
+    </div>
+  </div><div class="perm-group">
+    <div class="perm-group-head">
+      <label class="perm-group-name"><input type="checkbox" data-perm-group checked> Agent 管理 <span class="perm-group-count">7 项</span></label>
+      <span class="tag tag--blue">agent</span>
+    </div>
+    <div class="perm-group-items">
+      <label class="check perm-item"><input type="checkbox" data-perm-code="agent:create" checked><span class="check-copy">Agent  · 创建 <code>agent:create</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="agent:read" checked><span class="check-copy">Agent  · 查看 <code>agent:read</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="agent:update" checked><span class="check-copy">Agent  · 修改 <code>agent:update</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="agent:delete" checked><span class="check-copy">Agent  · 删除 <code>agent:delete</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="agent:publish" checked><span class="check-copy">Agent  · 发布 <code>agent:publish</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="agent:test" checked><span class="check-copy">Agent  · 测试 <code>agent:test</code></span></label><label class="check perm-item"><input type="checkbox" data-perm-code="agent:rollback" checked><span class="check-copy">Agent  · 回滚 <code>agent:rollback</code></span></label>
+    </div>
+  </div></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="role-perm-form">保存权限</button></div>
+    </div>
+  </div><div class="modal" id="role-create-modal" hidden role="dialog" aria-modal="true" aria-labelledby="role-create-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="role-create-modal-title">新建角色</div>
+          <div class="modal-sub">自定义角色可自由组合权限码</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="role-create-form" data-success-title="角色已创建" data-success-meta="可在角色列表中继续分配权限">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="role-code">角色编码 <span class="req">*</span></label>
+    <input class="input" id="role-code" name="role-code" type="text" value="" placeholder="小写字母与下划线，例如 auditor" required  >
+    <div class="hint">创建后不可修改</div>
+    <div class="field-error">角色编码不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="role-name">角色名称 <span class="req">*</span></label>
+    <input class="input" id="role-name" name="role-name" type="text" value="" placeholder="例如：审计员" required  >
+    
+    <div class="field-error">角色名称不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="role-desc">描述</label>
+    <textarea class="textarea " id="role-desc" name="role-desc" rows="3" placeholder="说明该角色的职责范围" ></textarea>
+    
+    <div class="field-error">描述不能为空</div>
+  </div>
+        </div>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>自定义角色不受内置种子数据升级影响；内置角色 admin / operator / viewer 的权限会按版本自动补齐。</div></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="role-create-form">创建角色</button></div>
+    </div>
+  </div><div class="modal" id="role-edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="role-edit-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="role-edit-modal-title">编辑角色</div>
+          <div class="modal-sub">修改角色名称与描述</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="role-edit-form" data-success-title="角色已更新" data-success-meta="角色信息已同步">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="edit-role-code">角色编码</label>
+    <input class="input" id="edit-role-code" name="edit-role-code" type="text" value="admin" placeholder=""  readonly >
+    
+    <div class="field-error">角色编码不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="edit-role-name">角色名称 <span class="req">*</span></label>
+    <input class="input" id="edit-role-name" name="edit-role-name" type="text" value="管理员" placeholder="" required  >
+    
+    <div class="field-error">角色名称不能为空</div>
+  </div>
+          <div class="field field--full">
+    <label class="label" for="edit-role-desc">描述</label>
+    <textarea class="textarea " id="edit-role-desc" name="edit-role-desc" rows="3" placeholder="" >日常管理角色，拥有全部 48 个权限码。</textarea>
+    
+    <div class="field-error">描述不能为空</div>
+  </div>
+        </div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="role-edit-form">保存更改</button></div>
+    </div>
+  </div><div class="modal" id="role-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="role-delete-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="role-delete-modal-title">删除角色</div>
+          <div class="modal-sub">内置角色建议保留</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><div class="notice"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span><div>删除角色将解除其与权限码、用户的全部绑定；若该角色仍被用户使用，请先调整用户角色。演示环境不会执行真实删除。</div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="button" class="btn btn-dark" data-action="toast" data-toast-title="已删除角色" data-toast-meta="演示环境未执行真实删除" data-modal-close>确认删除</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

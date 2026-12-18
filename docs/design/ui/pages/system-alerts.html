@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>告警规则 · 辰光 Agent</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-alerts" class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="dashboard.html" aria-label="辰光 Agent 首页">
+      <span class="brand-mark"><span class="icon " data-icon="dawn" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span class="brand-name">辰光 Agent</span><span class="brand-sub">Operations Console</span></span>
+    </a>
+    <div class="nav-scroll">
+      <div data-nav-group>
+        <div class="nav-label">工作区</div>
+        <a class="nav-item" href="dashboard.html">
+    <span class="icon " data-icon="dashboard" aria-hidden="true"></span><span>工作台</span>
+  </a>
+<a class="nav-item" href="agents.html" data-permission="agent:read">
+    <span class="icon " data-icon="bot" aria-hidden="true"></span><span>Agent 管理</span><span class="nav-badge">12</span>
+  </a>
+<a class="nav-item" href="models.html" data-permission="model:read">
+    <span class="icon " data-icon="cpu" aria-hidden="true"></span><span>模型管理</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="prompts.html" data-permission="prompt:read">
+    <span class="icon " data-icon="file-text" aria-hidden="true"></span><span>Prompt 管理</span>
+  </a>
+<a class="nav-item" href="knowledge.html" data-permission="knowledge:read">
+    <span class="icon " data-icon="book" aria-hidden="true"></span><span>知识库</span><span class="nav-badge">8</span>
+  </a>
+<a class="nav-item" href="tools.html" data-permission="tool:read">
+    <span class="icon " data-icon="wrench" aria-hidden="true"></span><span>工具管理</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">观测分析</div>
+        <a class="nav-item" href="conversations.html">
+    <span class="icon " data-icon="message" aria-hidden="true"></span><span>对话日志</span>
+  </a>
+<a class="nav-item" href="analytics-usage.html">
+    <span class="icon " data-icon="chart" aria-hidden="true"></span><span>数据统计</span>
+  </a>
+      </div>
+      <div data-nav-group>
+        <div class="nav-label">系统管理</div>
+        <div class="nav-sub">
+          <a class="nav-item" href="system-users.html" data-permission="user:read">
+    <span class="icon " data-icon="users" aria-hidden="true"></span><span>用户管理</span>
+  </a>
+<a class="nav-item" href="system-roles.html" data-permission="role:read">
+    <span class="icon " data-icon="shield" aria-hidden="true"></span><span>角色管理</span>
+  </a>
+<a class="nav-item" href="system-permissions.html" data-permission="permission:read">
+    <span class="icon " data-icon="key" aria-hidden="true"></span><span>权限管理</span>
+  </a>
+<a class="nav-item" href="system-api-keys.html">
+    <span class="icon " data-icon="lock" aria-hidden="true"></span><span>API 密钥</span>
+  </a>
+<a class="nav-item" href="system-audit.html">
+    <span class="icon " data-icon="activity" aria-hidden="true"></span><span>审计日志</span>
+  </a>
+<a class="nav-item is-active" href="system-alerts.html" aria-current="page">
+    <span class="icon " data-icon="bell" aria-hidden="true"></span><span>告警规则</span>
+  </a>
+<a class="nav-item" href="system-settings.html">
+    <span class="icon " data-icon="settings" aria-hidden="true"></span><span>系统配置</span>
+  </a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="pulse-card">
+        <span class="pulse-dot"></span>
+        <div class="pulse-copy"><div class="pulse-title">服务运行正常</div><div class="pulse-meta">9 个受保护模块 · API v1</div></div>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar--sm" data-role-avatar>管</span>
+        <div class="sidebar-user-copy"><div class="sidebar-user-name" data-role-name>系统管理员</div><div class="sidebar-user-role" data-role-label>超级管理员</div></div>
+        <a class="sidebar-logout" href="login.html" aria-label="退出登录"><span class="icon " data-icon="logout" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </aside>
+    <div class="app-main">
+      <header class="topbar">
+    <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="折叠侧边栏"><span class="icon " data-icon="panel-left" aria-hidden="true"></span></button>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="dashboard.html">首页</a><span class="crumb-sep">/</span><a href="dashboard.html">系统管理</a><span class="crumb-sep">/</span><span class="crumb-current">告警规则</span></nav>
+    <div class="topbar-search">
+      <span class="icon " data-icon="search" aria-hidden="true"></span>
+      <input type="search" placeholder="搜索页面、Agent、Prompt…" aria-label="全局搜索" data-global-search>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <div class="role-switch-wrap">
+        <span class="role-switch-label">角色视图</span>
+        <select class="role-switch" id="role-switcher" aria-label="切换角色视图">
+          <option value="superadmin">超级管理员</option>
+          <option value="admin">管理员 admin</option>
+          <option value="operator">运营 operator</option>
+          <option value="viewer">只读 viewer</option>
+        </select>
+      </div>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown-toggle="notify-menu" aria-label="通知" aria-expanded="false"><span class="icon " data-icon="bell" aria-hidden="true"></span><span class="notify-dot"></span></button>
+        <div class="dropdown-panel" id="notify-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name">运行通知</div><div class="dropdown-mail">2 条待关注</div></div>
+          <a class="dropdown-item" href="system-alerts.html"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>邮件处理 Agent 错误率超过 10%</a>
+          <a class="dropdown-item" href="analytics-costs.html"><span class="icon " data-icon="pie-chart" aria-hidden="true"></span>Token 月配额已使用 78%</a>
+          <a class="dropdown-item" href="knowledge-detail.html"><span class="icon " data-icon="book" aria-hidden="true"></span>产品知识库索引更新完成</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="avatar avatar--round" type="button" data-dropdown-toggle="user-menu" aria-label="用户菜单" aria-expanded="false" data-role-avatar>管</button>
+        <div class="dropdown-panel" id="user-menu" hidden>
+          <div class="dropdown-head"><div class="dropdown-name" data-role-name>系统管理员</div><div class="dropdown-mail" data-role-email>admin@example.com</div></div>
+          <a class="dropdown-item" href="profile.html"><span class="icon " data-icon="user" aria-hidden="true"></span>个人中心</a>
+          <a class="dropdown-item" href="settings.html"><span class="icon " data-icon="settings" aria-hidden="true"></span>个人设置</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item is-danger" type="button" data-action="logout"><span class="icon " data-icon="logout" aria-hidden="true"></span>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="content" id="main">
+        <div class="page">
+          <div class="page-head">
+    <div class="page-head-main">
+      <h1><span class="head-mark"></span>告警规则</h1>
+      <p class="subtitle">配置指标阈值与持续时间，集中查看活跃告警与恢复状态</p>
+      
+    </div>
+    <div class="page-head-actions"><button type="button" class="btn btn-primary" data-modal-open="alert-rule-modal" ><span class="icon " data-icon="plus" aria-hidden="true"></span>新建规则</button></div>
+  </div>
+    <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>告警规则模块当前为前端原型，后端模块尚未实现；以下告警与规则为模拟数据。</div></div>
+    <div class="main-aside mt-16">
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="bell" aria-hidden="true"></span>告警规则</div>
+      <div class="panel-sub">共 6 条规则 · 5 条启用</div>
+    </div>
+    <div class="row"><span class="muted small">触发后通知平台管理员</span></div>
+  </div><div class="table-wrap">
+    <table class="table table--compact" id="alert-rules-table">
+      <thead><tr><th>规则名称</th><th>触发条件</th><th>持续时间</th><th>状态</th><th>最近触发</th><th class="col-actions">操作</th></tr></thead>
+      <tbody>
+        <tr data-search="Agent 错误率过高 Agent 错误率 &gt; 10%" data-status="enabled" ><td class=""><div class="cell-title">Agent 错误率过高</div><div class="cell-sub">创建人 admin</div></td><td class=""><span class="mono small">Agent 错误率 > 10%</span></td><td class=""><span class="muted">持续 5 分钟</span></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已启用</span></td><td class="nowrap muted">2026-12-18 14:32</td><td class="col-actions"><button class="link" type="button" data-modal-open="alert-rule-modal">编辑</button><button class="text-btn" type="button" data-action="toast" data-toast-title="已停用规则" data-toast-meta="Agent 错误率过高">停用</button><button class="text-btn is-dark" type="button" data-modal-open="alert-delete-modal">删除</button></td></tr>
+<tr data-search="Token 月度配额预警 Token 月配额 &gt; 85%" data-status="enabled" ><td class=""><div class="cell-title">Token 月度配额预警</div><div class="cell-sub">创建人 admin</div></td><td class=""><span class="mono small">Token 月配额 > 85%</span></td><td class=""><span class="muted">持续 1 小时</span></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已启用</span></td><td class="nowrap muted">2026-12-18 13:15</td><td class="col-actions"><button class="link" type="button" data-modal-open="alert-rule-modal">编辑</button><button class="text-btn" type="button" data-action="toast" data-toast-title="已停用规则" data-toast-meta="Token 月度配额预警">停用</button><button class="text-btn is-dark" type="button" data-modal-open="alert-delete-modal">删除</button></td></tr>
+<tr data-search="模型响应延迟过高 P95 延迟 &gt; 8 秒" data-status="enabled" ><td class=""><div class="cell-title">模型响应延迟过高</div><div class="cell-sub">创建人 admin</div></td><td class=""><span class="mono small">P95 延迟 > 8 秒</span></td><td class=""><span class="muted">持续 5 分钟</span></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已启用</span></td><td class="nowrap muted">2026-12-16 10:08</td><td class="col-actions"><button class="link" type="button" data-modal-open="alert-rule-modal">编辑</button><button class="text-btn" type="button" data-action="toast" data-toast-title="已停用规则" data-toast-meta="模型响应延迟过高">停用</button><button class="text-btn is-dark" type="button" data-modal-open="alert-delete-modal">删除</button></td></tr>
+<tr data-search="知识库索引失败 处理失败文档数 &gt; 0" data-status="enabled" ><td class=""><div class="cell-title">知识库索引失败</div><div class="cell-sub">创建人 admin</div></td><td class=""><span class="mono small">处理失败文档数 > 0</span></td><td class=""><span class="muted">持续 10 分钟</span></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已启用</span></td><td class="nowrap muted">2026-12-15 11:05</td><td class="col-actions"><button class="link" type="button" data-modal-open="alert-rule-modal">编辑</button><button class="text-btn" type="button" data-action="toast" data-toast-title="已停用规则" data-toast-meta="知识库索引失败">停用</button><button class="text-btn is-dark" type="button" data-modal-open="alert-delete-modal">删除</button></td></tr>
+<tr data-search="API 失败率过高 接口失败率 &gt; 5%" data-status="enabled" ><td class=""><div class="cell-title">API 失败率过高</div><div class="cell-sub">创建人 admin</div></td><td class=""><span class="mono small">接口失败率 > 5%</span></td><td class=""><span class="muted">持续 5 分钟</span></td><td class=""><span class="badge badge--ok"><span class="badge-dot"></span>已启用</span></td><td class="nowrap muted">2026-12-12 09:30</td><td class="col-actions"><button class="link" type="button" data-modal-open="alert-rule-modal">编辑</button><button class="text-btn" type="button" data-action="toast" data-toast-title="已停用规则" data-toast-meta="API 失败率过高">停用</button><button class="text-btn is-dark" type="button" data-modal-open="alert-delete-modal">删除</button></td></tr>
+<tr data-search="并发连接数过高 并发连接数 &gt; 80%" data-status="disabled" ><td class=""><div class="cell-title">并发连接数过高</div><div class="cell-sub">创建人 admin</div></td><td class=""><span class="mono small">并发连接数 > 80%</span></td><td class=""><span class="muted">持续 10 分钟</span></td><td class=""><span class="badge badge--neutral">已停用</span></td><td class="nowrap muted">2026-12-08 16:22</td><td class="col-actions"><button class="link" type="button" data-modal-open="alert-rule-modal">编辑</button><button class="text-btn" type="button" data-action="toast" data-toast-title="已启用规则" data-toast-meta="并发连接数过高">启用</button><button class="text-btn is-dark" type="button" data-modal-open="alert-delete-modal">删除</button></td></tr>
+        <tr class="table-empty-row is-hidden"><td colspan="6"><div class="table-empty">暂无匹配数据，请调整筛选条件。</div></td></tr>
+      </tbody>
+    </table>
+  </div></section>
+      </div>
+      <div class="stack">
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span>当前活跃告警</div>
+      <div class="panel-sub">2 条待关注 · 1 条已恢复</div>
+    </div>
+    <div class="row"><span class="badge badge--run"><span class="badge-dot"></span>实时</span></div>
+  </div><div class="panel-body"><div><div class="alert-row"><span class="alert-icon strong"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span></span><div class="alert-copy"><div class="alert-title">邮件处理 Agent 错误率超过 10%</div><div class="alert-meta">规则：Agent 错误率 > 10% 持续 5 分钟 · 当前 15.3% · 已持续 8 分钟 · 14:32 触发</div></div><span class="badge badge--err"><span class="badge-dot"></span>高</span><button class="link" type="button" data-action="toast" data-toast-title="已确认告警" data-toast-meta="告警已标记为处理中，并通知负责人">确认</button></div><div class="alert-row"><span class="alert-icon "><span class="icon " data-icon="pie-chart" aria-hidden="true"></span></span><div class="alert-copy"><div class="alert-title">Token 月度配额已使用 78%</div><div class="alert-meta">规则：Token 月配额 > 85% · 当前 78% · 预计 12-24 触发上限</div></div><span class="badge badge--warn"><span class="badge-dot"></span>中</span><button class="link" type="button" data-action="toast" data-toast-title="已查看配额详情" data-toast-meta="当前用量 780K / 1M tokens">查看</button></div><div class="alert-row"><span class="alert-icon is-teal"><span class="icon " data-icon="check-circle" aria-hidden="true"></span></span><div class="alert-copy"><div class="alert-title">数据分析 Agent 连接超时（已恢复）</div><div class="alert-meta">恢复于 11:42 · 持续 12 分钟 · 已自动重试成功</div></div><span class="badge badge--ok">已恢复</span><button class="link" type="button" data-action="toast" data-toast-title="告警详情" data-toast-meta="本次告警已在 11:42 自动恢复">详情</button></div></div></div></section>
+        <section class="panel "><div class="panel-head">
+    <div>
+      <div class="panel-title"><span class="icon " data-icon="mail" aria-hidden="true"></span>通知策略</div>
+      
+    </div>
+    
+  </div><div class="panel-body"><div class="config-summary-list">
+            <div class="config-summary-row"><span>通知渠道</span><strong>站内通知 + 邮件</strong></div>
+            <div class="config-summary-row"><span>接收人</span><strong>admin、平台值班组</strong></div>
+            <div class="config-summary-row"><span>静默期</span><strong>同一规则 30 分钟</strong></div>
+            <div class="config-summary-row"><span>自动恢复</span><strong>指标回落至阈值以下</strong></div>
+          </div></div></section>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>当前演示环境不会真实发送通知；配置 SMTP 后可在系统配置中测试邮件发送。</div></div>
+      </div>
+    </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>© 2026 辰光 Agent 平台 · 企业级 AI Agent 管理平台</span>
+        <span>UI 原型演示 · 数据为模拟数据</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal" id="alert-rule-modal" hidden role="dialog" aria-modal="true" aria-labelledby="alert-rule-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="alert-rule-modal-title">新建 / 编辑告警规则</div>
+          <div class="modal-sub">配置指标、比较符、阈值与持续时间</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><form data-form id="alert-rule-form" data-success-title="告警规则已保存" data-success-meta="规则已生效，将于下一个评估周期开始检查">
+        <div class="form-grid">
+          <div class="field">
+    <label class="label" for="alert-name">规则名称 <span class="req">*</span></label>
+    <input class="input" id="alert-name" name="alert-name" type="text" value="" placeholder="例如：Agent 错误率过高" required  >
+    
+    <div class="field-error">规则名称不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="alert-metric">监控指标</label>
+    <span class="select-wrap">
+      <select class="select full" id="alert-metric" name="alert-metric" >
+        <option value="agent_error_rate" selected>Agent 错误率</option><option value="token_quota">Token 月配额使用率</option><option value="model_p95">模型 P95 延迟</option><option value="api_failure">API 失败率</option><option value="concurrency">并发连接数</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">监控指标不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="alert-op">比较符</label>
+    <span class="select-wrap">
+      <select class="select full" id="alert-op" name="alert-op" >
+        <option value="gt" selected>大于 ></option><option value="gte">大于等于 ≥</option><option value="lt">小于 <</option><option value="lte">小于等于 ≤</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">比较符不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="alert-threshold">阈值 <span class="req">*</span></label>
+    <input class="input" id="alert-threshold" name="alert-threshold" type="number" value="10" placeholder="" required  >
+    
+    <div class="field-error">阈值不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="alert-duration">持续时间（分钟） <span class="req">*</span></label>
+    <input class="input" id="alert-duration" name="alert-duration" type="number" value="5" placeholder="" required  >
+    <div class="hint">持续超过该时长才触发告警</div>
+    <div class="field-error">持续时间（分钟）不能为空</div>
+  </div>
+          <div class="field">
+    <label class="label" for="alert-level">告警级别</label>
+    <span class="select-wrap">
+      <select class="select full" id="alert-level" name="alert-level" >
+        <option value="high" selected>高 · 立即通知</option><option value="medium">中 · 汇总通知</option><option value="low">低 · 仅记录</option>
+      </select><span class="icon icon-sm" data-icon="chevron-down" aria-hidden="true"></span>
+    </span>
+    
+    <div class="field-error">告警级别不能为空</div>
+  </div>
+        </div>
+        <div class="notice notice--muted"><span class="icon " data-icon="info" aria-hidden="true"></span><div>同一规则在静默期内不会重复通知；指标回落至阈值以下时自动标记为已恢复。</div></div>
+      </form></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="submit" class="btn btn-primary" form="alert-rule-form">保存规则</button></div>
+    </div>
+  </div><div class="modal" id="alert-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="alert-delete-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="alert-delete-modal-title">删除告警规则</div>
+          <div class="modal-sub">此操作不可撤销</div>
+        </div>
+        <button class="modal-close" type="button" data-modal-close aria-label="关闭"><span class="icon " data-icon="x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body"><div class="notice"><span class="icon " data-icon="alert-triangle" aria-hidden="true"></span><div>删除规则后，对应的活跃告警将不再更新；历史告警记录仍保留。</div></div></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-modal-close>取消</button><button type="button" class="btn btn-dark" data-action="toast" data-toast-title="已删除告警规则" data-toast-meta="演示环境未执行真实删除" data-modal-close>确认删除</button></div>
+    </div>
+  </div>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/mock-data.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>
